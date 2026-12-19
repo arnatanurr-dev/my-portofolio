@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arnata Nur Rasyid — Curriculum Vitae</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #141418;
+      background: #f5f4f0;
+      padding: 32px 16px;
+      line-height: 1.55;
+    }
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 48px 52px;
+      border: 1px solid #e5e2db;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+    }
+    .actions {
+      max-width: 820px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn {
+      background: #0b0b0e;
+      color: #f4f2ed;
+      border: none;
+      padding: 10px 18px;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: 3px;
+    }
+    .btn:hover { background: #c8a46b; color: #0b0b0e; }
+    header { border-bottom: 2px solid #141418; padding-bottom: 18px; margin-bottom: 22px; }
+    h1 { font-size: 28px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .contact { font-size: 13px; color: #4a4a52; margin-top: 6px; }
+    .summary { font-size: 14px; color: #26262c; margin-bottom: 24px; }
+    h2 {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8a6b39;
+      border-bottom: 1px solid #e5e2db;
+      padding-bottom: 6px;
+      margin: 22px 0 12px;
+    }
+    .item { margin-bottom: 16px; }
+    .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .title { font-weight: 700; font-size: 15px; }
+    .date { font-size: 12.5px; color: #5c5c66; font-weight: 600; white-space: nowrap; }
+    .sub { font-size: 13.5px; font-style: italic; color: #3a3a44; margin-bottom: 6px; }
+    ul { padding-left: 18px; font-size: 13.5px; color: #26262c; }
+    li { margin-bottom: 4px; }
+    .skills p { font-size: 13.5px; margin-bottom: 6px; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .actions { display: none; }
+      .sheet { border: none; box-shadow: none; padding: 20px 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="actions">
+    <a class="btn" href="/about">← Back to Portfolio</a>
+    <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+  <main class="sheet">
+    <header>
+      <h1>Arnata Nur Rasyid</h1>
+      <div class="contact">(+62) 813-2207-8506 &nbsp;|&nbsp; arnatanurr@gmail.com &nbsp;|&nbsp; Jakarta, Indonesia</div>
+    </header>
+
+    <p class="summary">
+      Informatics undergraduate at Universitas Bina Sarana Informatika specializing as an AI Creative Technologist and Generative Video Producer. Expert at bridging cutting-edge generative AI models with cinematic visual storytelling to produce high-impact synthetic video content—encompassing visual prompt engineering, Image-to-Video (I2V) orchestration, character/style consistency locking, and commercial post-production. Backed by a diverse AI video portfolio, highly adaptive to modern creative media workflows.
+    </p>
+
+    <h2>Professional Experiences</h2>
+    <div class="item">
+      <div class="row">
+        <div class="title">PT. Megan Intelegensi Teknologi</div>
+        <div class="date">September 2026 – October 2026</div>
+      </div>
+      <div class="sub">AI Prompting (Probationary employee)</div>
+      <ul>
+        <li>Designed and optimized complex multimodal prompts using precise parameter tuning (CFG, seed, negative prompts) to generate consistent, high-fidelity AI visual and text assets.</li>
+        <li>Orchestrated end-to-end generative AI production pipelines, integrating visual prompt engineering with Image-to-Video workflows for scalable creative commercial deployment.</li>
+        <li>Conducted systematic A/B testing and prompt iterations across generative engines to optimize prompt adherence and minimize visual hallucinations.</li>
+        <li>Audited and refined generative video outputs to resolve facial morphing, anatomical flaws, and camera trajectory anomalies prior to final editing.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="row">
+        <div class="title">PT. Mega Artha Caraka</div>
+        <div class="date">February 2022 – May 2022</div>
+      </div>
+      <div class="sub">IT Support &amp; Network Specialist (Internship)</div>
+      <ul>
+        <li>Monitored network infrastructure stability and maintained high network uptime across institutional facilities.</li>
+        <li>Installed and configured CCTV surveillance cameras and network video hardware for facility security.</li>
+        <li>Maintained server hardware and on-premise infrastructure at the Ministry of Defense (Pondok Labu).</li>
+      </ul>
+    </div>
+
+    <h2>Education</h2>
+    <div class="item">
+      <div class="row">
+        <div class="title">Universitas Bina Sarana Informatika</div>
+        <div class="date">September 2023 – Present</div>
+      </div>
+      <div class="sub">Bachelor of Computer Science (S.Kom) in Informatics</div>
+      <ul>
+        <li>Focused on computational theory, software engineering, machine learning, data mining, and developing data-driven technological solutions.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="row">
+        <div class="title">SMK Kampung Jawa</div>
+        <div class="date">July 2020 – July 2023</div>
+      </div>
+      <div class="sub">Vocational High School — Computer &amp; Network Engineering</div>
+      <ul>
+        <li>Trained in computer assembly, network deployment and configuration (LAN/WAN), server administration, and physical hardware troubleshooting.</li>
+      </ul>
+    </div>
+
+    <h2>Skills</h2>
+    <div class="skills">
+      <p><strong>Technical &amp; AI:</strong> Data Science, Artificial Intelligence (AI Engineer), Prompt Engineering, Image-to-Video (I2V) Orchestration, Automated Video Pipelines (Remotion, Three.js, ElevenLabs, Claude Agents, FFmpeg), Mobile &amp; Web Development</p>
+      <p><strong>Infrastructure &amp; IT:</strong> Network Infrastructure (LAN/WAN), Physical Server Maintenance, CCTV Deployment, Hardware Troubleshooting</p>
+      <p><strong>Soft Skills:</strong> Critical Observation, Analytical Decision Making, Professional Communication, Strong Work Ethic, Ethical Integrity</p>
+    </div>
+  </main>
+</body>
+</html>

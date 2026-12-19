@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #0b0b0e;
+  --color-graphite: #141418;
+  --color-graphite-elevated: #1c1c22;
+  --color-bone: #f4f2ed;
+  --color-ash: #9a9892;
+  --color-gold: #c8a46b;
+  --color-gold-dim: #9a7b4c;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #0b0b0e;
+  --bg-graphite: #141418;
+  --text-bone: #f4f2ed;
+  --text-ash: #9a9892;
+  --accent-gold: #c8a46b;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-gold: rgba(200, 164, 107, 0.42);
+}
+
+html,
+body {
+  background-color: #0b0b0e;
+  color: #f4f2ed;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle fixed cinema film grain overlay */
+.cinema-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Custom hairline utility */
+.hairline {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.hairline-gold {
+  border-color: rgba(200, 164, 107, 0.42);
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0b0e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272e;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c8a46b;
+}
+
+/* Accessible high-contrast Champagne Gold keyboard focus indicator */
+:focus-visible {
+  outline: 2px solid #c8a46b;
+  outline-offset: 2px;
+}
+
+/* Respect user OS motion preferences for universal accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Iridescent optical disc surface for 2D/3D sleeve previews */
+.disc-iridescent {
+  background:
+    radial-gradient(circle at center, #0b0b0e 0 18%, rgba(200, 164, 107, 0.55) 18.5% 21%, transparent 21.5%),
+    conic-gradient(
+      from 45deg,
+      #1a1b20 0deg,
+      #3a3846 42deg,
+      #7c6c52 80deg,
+      #272933 125deg,
+      #4a5361 170deg,
+      #1b1b21 215deg,
+      #8b7450 265deg,
+      #2b2d36 315deg,
+      #1a1b20 360deg
+    );
+}
