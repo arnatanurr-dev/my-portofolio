@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact & Smart Brief Builder",
+  title: "Kontak & Pemesanan Jasa Video AI",
   description:
-    "Start an AI Video Generation, Code-Driven Video, Commercial TVC, or AI Photography project brief with Arnata Nur Rasyid. Direct WhatsApp and Email channels with < 24h response.",
+    "Pesan jasa pembuatan video AI, iklan produk, motion graphic berbasis kode, foto studio AI, atau sistem otomatisasi konten harian dengan Arnata Nur Rasyid (mulai Rp 100rb). Kirim brief langsung via WhatsApp atau Email.",
   alternates: {
     canonical: "/contact",
   },

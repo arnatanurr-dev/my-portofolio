@@ -625,10 +625,10 @@ export function CinemaExperience() {
               <div className="min-w-0">
                 <div className="truncate font-serif text-lg leading-tight text-[#f4f2ed] sm:text-xl">
                   {activeDisc
-                    ? `${activeDisc.discNumber} — ${activeDisc.title}`
+                    ? `${activeDisc.discNumber} · ${activeDisc.title}`
                     : t(
-                        "No Disc Loaded — Select Any 3D Film Disc",
-                        "Belum Ada Film — Pilih Piringan DVD 3D"
+                        "Select a 3D Film Disc to Screen",
+                        "Pilih Piringan Film 3D untuk Diputar"
                       )}
                 </div>
                 <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#9a9892]">
@@ -637,8 +637,8 @@ export function CinemaExperience() {
                         currentTime
                       )} / ${formatTime(duration)}`
                     : t(
-                        "OPTICAL DECK MODEL AR-01 · READY",
-                        "PROYEKTOR OPTIK MODEL AR-01 · SIAP"
+                        "PROJECTION DECK · READY",
+                        "PROYEKTOR BIOSKOP · SIAP"
                       )}
                 </div>
               </div>

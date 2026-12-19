@@ -66,13 +66,13 @@ export function BeforeAfterSlider() {
           </div>
 
           <h2 className="mt-2.5 font-serif text-3xl text-[#f4f2ed] sm:text-4xl">
-            {t("Studio-Grade AI Photography", "Fotografi AI Berstandar Studio")}
+            {t("AI Commercial & Prewedding Photography", "Fotografi Komersial & Prewedding AI")}
           </h2>
 
           <p className="mt-3 text-[14px] leading-relaxed text-[#9a9892]">
             {t(
-              "Inspect raw client reference captures alongside full uncropped identity-preserved AI prewedding & studio results.",
-              "Bandingkan foto referensi mentah klien dengan hasil penuh fotografi prewedding & studio AI tanpa terpotong."
+              "Compare raw client reference photos with uncropped AI studio and prewedding outputs.",
+              "Bandingkan foto referensi mentah klien dengan hasil penuh fotografi prewedding dan studio AI tanpa terpotong."
             )}
           </p>
 

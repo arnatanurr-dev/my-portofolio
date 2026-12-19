@@ -185,7 +185,7 @@ function createStandbyScreenTexture(): THREE.CanvasTexture {
 
     ctx.fillStyle = "#9a9892";
     ctx.font = "400 18px monospace";
-    ctx.fillText("OPTICAL DECK MODEL AR-01  ·  24 FPS  ·  16:9 MASTER", 640, 444);
+    ctx.fillText("PRIVATE SCREENING ROOM  ·  24 FPS  ·  16:9", 640, 444);
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;

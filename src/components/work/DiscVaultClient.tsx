@@ -429,10 +429,10 @@ export function DiscVaultClient() {
 
               <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-[#0b0b0e] px-3 py-1.5 font-mono text-[9.5px] tracking-[0.1em] uppercase text-[#d1c5b5] sm:px-4 sm:text-[10px]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#c8a46b]" />
-                <span className="hidden sm:inline">OPTICAL DECK 01</span>
+                <span className="hidden sm:inline">SCREENING DECK</span>
                 <span className="hidden text-white/20 sm:inline">·</span>
                 <span className="text-[#c8a46b]">
-                  {isLoadingDisc ? "LOADING" : "LOCKED"}
+                  {isLoadingDisc ? "LOADING" : "READY"}
                 </span>
               </div>
 
@@ -604,8 +604,8 @@ export function DiscVaultClient() {
           </div>
 
           <div className="mt-5 flex items-center justify-between font-mono text-[10px] tracking-[0.1em] uppercase text-[#9a9892]">
-            <span>{t("DIRECTOR'S ARCHIVE NOTE", "CATATAN ARSIP SUTRADARA")}</span>
-            <span className="text-[#c8a46b]">VERIFIED MASTER</span>
+            <span>{t("PRODUCTION SUMMARY", "RINGKASAN PRODUKSI")}</span>
+            <span className="text-[#c8a46b]">GOOGLE DRIVE MASTER</span>
           </div>
         </div>
       </div>

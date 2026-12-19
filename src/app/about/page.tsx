@@ -21,8 +21,8 @@ export default function AboutPage() {
 
             <h1 className="mt-4 font-serif text-4xl leading-[1.06] text-[#f4f2ed] sm:text-6xl lg:text-7xl">
               {t(
-                "Bridging Generative AI With Cinematic Storytelling",
-                "Menjembatani AI Generatif Dengan Sinematografi"
+                "AI Video Production & Code-Driven Motion",
+                "Produksi Video AI & Motion Berbasis Kode"
               )}
             </h1>
 
@@ -69,8 +69,8 @@ export default function AboutPage() {
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0b0e]/65 via-transparent to-transparent" />
               </div>
               <div className="flex items-center justify-between border-t border-white/[0.08] px-5 py-3.5 font-mono text-[10px] tracking-[0.12em] uppercase text-[#9a9892]">
-                <span>ARNATA NUR RASYID · JAKARTA, ID</span>
-                <span className="text-[#c8a46b]">01 / PROFILE</span>
+                <span>ARNATA NUR RASYID</span>
+                <span className="text-[#c8a46b]">JAKARTA, INDONESIA</span>
               </div>
             </div>
           </div>

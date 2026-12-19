@@ -7,8 +7,8 @@ export const PROFILE = {
   name: "Arnata Nur Rasyid",
   monogram: "ARNATA",
   role: {
-    en: "AI Creative Technologist & Generative Video Producer",
-    id: "AI Creative Technologist & Produser Video Generatif",
+    en: "AI Video Producer & Creative Technologist",
+    id: "Produser Video AI & Creative Technologist",
   },
   location: "Jakarta, Indonesia",
   email: "arnatanurr@gmail.com",
@@ -24,8 +24,8 @@ export const PROFILE = {
     "https://drive.google.com/drive/folders/1fI5ZfVKyJdB2KliJQukpI3DrytbXiR1Y",
   cvPath: "/cv/Arnata-Nur-Rasyid-CV.html",
   summary: {
-    en: "Informatics undergraduate at Universitas Bina Sarana Informatika specializing as an AI Creative Technologist and Generative Video Producer. Bridging cutting-edge generative AI models with cinematic visual storytelling—encompassing visual prompt engineering, Image-to-Video (I2V) orchestration, character & style consistency locking, and automated commercial production pipelines.",
-    id: "Mahasiswa S1 Informatika di Universitas Bina Sarana Informatika yang berfokus sebagai AI Creative Technologist dan Generative Video Producer. Menjembatani model AI generatif mutakhir dengan penceritaan visual sinematik—meliputi visual prompt engineering, orkestrasi Image-to-Video (I2V), penguncian konsistensi karakter & gaya visual, serta sistem pipeline produksi komersial otomatis.",
+    en: "Informatics student at Universitas Bina Sarana Informatika working as an AI video producer and creative technologist in Jakarta. I produce commercial TVCs, product ads, short films, code-driven motion graphics, and automated daily video pipelines for brands and agencies across Indonesia.",
+    id: "Mahasiswa S1 Informatika di Universitas Bina Sarana Informatika yang bekerja sebagai produser video AI dan creative technologist di Jakarta. Saya memproduksi iklan TVC, video produk, film pendek, motion graphic berbasis kode, serta sistem otomatisasi konten video harian untuk brand dan agensi di Indonesia.",
   },
   experiences: [
     {
@@ -36,21 +36,21 @@ export const PROFILE = {
         id: "AI Prompting (Masa Percobaan)",
       },
       period: {
-        en: "Sep 2026 – Oct 2026",
-        id: "Sep 2026 – Okt 2026",
+        en: "Sep 2026 - Oct 2026",
+        id: "Sep 2026 - Okt 2026",
       },
       highlights: {
         en: [
-          "Designed and optimized complex multimodal prompts using precise parameter tuning (CFG, seed, negative prompts) to generate consistent, high-fidelity AI visual and text assets.",
-          "Orchestrated end-to-end generative AI production pipelines, integrating visual prompt engineering with Image-to-Video (I2V) workflows for scalable commercial creative deployment.",
-          "Conducted systematic A/B testing and prompt iterations across generative engines to optimize prompt adherence and minimize visual hallucinations.",
-          "Audited and refined generative video outputs to resolve facial morphing, anatomical flaws, and camera trajectory anomalies prior to final editing.",
+          "Wrote and tuned multimodal visual prompts (CFG, seed, negative prompts) to keep character faces, products, and lighting consistent across commercial assets.",
+          "Built Image-to-Video (I2V) production workflows from concept keyframes through final commercial delivery.",
+          "Ran structured A/B prompt tests across video generation models to reduce visual glitches and keep shots close to the brief.",
+          "Reviewed every rendered clip frame by frame to catch facial distortion, hand errors, and unstable camera movement before final editing.",
         ],
         id: [
-          "Merancang dan mengoptimalkan prompt multimodal kompleks dengan penyetelan parameter presisi (CFG, seed, negative prompts) untuk menghasilkan aset visual dan teks AI yang konsisten dan beresolusi tinggi.",
-          "Mengorkestrasi pipeline produksi AI generatif end-to-end, memadukan visual prompt engineering dengan alur kerja Image-to-Video (I2V) untuk kebutuhan komersial yang skalabel.",
-          "Melaksanakan A/B testing dan iterasi prompt sistematis lintas engine generatif untuk memaksimalkan kepatuhan prompt serta meminimalkan halusinasi visual.",
-          "Mengaudit dan menyempurnakan hasil video generatif guna menghilangkan distorsi wajah (facial morphing), cacat anatomi, serta anomali pergerakan kamera sebelum tahap editing akhir.",
+          "Menyusun dan menyetel prompt visual multimodal (CFG, seed, negative prompt) agar wajah karakter, bentuk produk, dan pencahayaan tetap konsisten di aset komersial.",
+          "Menjalankan alur produksi Image-to-Video (I2V) mulai dari keyframe konsep sampai pengiriman video komersial akhir.",
+          "Melakukan pengujian A/B prompt secara terukur di beberapa model video AI untuk menekan kesalahan visual dan menjaga hasil tetap sesuai brief.",
+          "Memeriksa setiap klip render per frame untuk membereskan distorsi wajah, kesalahan jari atau anatomi, dan gerak kamera yang goyang sebelum masuk editing akhir.",
         ],
       },
     },
@@ -62,23 +62,23 @@ export const PROFILE = {
         id: "IT Support & Network Specialist (Magang)",
       },
       period: {
-        en: "Feb 2022 – May 2022",
-        id: "Feb 2022 – Mei 2022",
+        en: "Feb 2022 - May 2022",
+        id: "Feb 2022 - Mei 2022",
       },
       compactSummary: {
-        en: "Maintained server hardware, LAN/WAN network stability, and CCTV surveillance infrastructure at the Ministry of Defense (Pondok Labu).",
-        id: "Memelihara perangkat keras server, stabilitas jaringan LAN/WAN, serta infrastruktur kamera pengawas CCTV di Kementerian Pertahanan (Pondok Labu).",
+        en: "Handled server maintenance, LAN/WAN network stability, and CCTV camera installation at the Ministry of Defense (Pondok Labu).",
+        id: "Menangani perawatan server, kestabilan jaringan LAN/WAN, dan pemasangan kamera pengawas CCTV di Kementerian Pertahanan (Pondok Labu).",
       },
       highlights: {
         en: [
-          "Monitored network infrastructure stability and maintained high network uptime across institutional facilities.",
-          "Installed and configured CCTV surveillance cameras and network video hardware for facility security.",
-          "Maintained server hardware and on-premise infrastructure at the Ministry of Defense (Pondok Labu).",
+          "Monitored LAN/WAN networks and resolved connection issues across office facilities.",
+          "Installed and configured CCTV cameras and network video recorders.",
+          "Maintained on-premise server hardware at the Ministry of Defense (Pondok Labu).",
         ],
         id: [
-          "Memantau stabilitas infrastruktur jaringan dan menjaga uptime tinggi di seluruh fasilitas institusi.",
-          "Memasang dan mengonfigurasi kamera CCTV serta perangkat jaringan video untuk keamanan fasilitas.",
-          "Memelihara perangkat keras server dan infrastruktur on-premise di Kementerian Pertahanan (Pondok Labu).",
+          "Memantau jaringan LAN/WAN dan menangani gangguan koneksi di area perkantoran.",
+          "Memasang serta mengonfigurasi kamera CCTV dan perangkat perekam jaringan.",
+          "Merawat perangkat keras server on-premise di Kementerian Pertahanan (Pondok Labu).",
         ],
       },
     },
@@ -88,64 +88,64 @@ export const PROFILE = {
       featured: true,
       institution: "Universitas Bina Sarana Informatika",
       degree: {
-        en: "Bachelor of Computer Science (S.Kom) in Informatics",
-        id: "Sarjana Komputer (S.Kom) — Ilmu Informatika",
+        en: "Bachelor of Computer Science (S.Kom), Informatics",
+        id: "Sarjana Komputer (S.Kom), Ilmu Informatika",
       },
       period: {
-        en: "Sep 2023 – Present",
-        id: "Sep 2023 – Sekarang",
+        en: "Sep 2023 - Present",
+        id: "Sep 2023 - Sekarang",
       },
       details: {
-        en: "Focused on computational theory, software engineering, machine learning, data mining, and developing data-driven technological solutions.",
-        id: "Berfokus pada teori komputasi, rekayasa perangkat lunak, machine learning, data mining, dan pengembangan solusi teknologi berbasis data.",
+        en: "Coursework covers software engineering, machine learning, data mining, and computational problem solving.",
+        id: "Fokus perkuliahan pada rekayasa perangkat lunak, machine learning, data mining, dan komputasi terapan.",
       },
     },
     {
       featured: false,
       institution: "SMK Kampung Jawa",
       degree: {
-        en: "Vocational High School — Computer & Network Engineering",
-        id: "SMK — Teknik Komputer & Jaringan (TKJ)",
+        en: "Vocational High School, Computer & Network Engineering",
+        id: "SMK, Teknik Komputer & Jaringan (TKJ)",
       },
       period: {
-        en: "Jul 2020 – Jul 2023",
-        id: "Jul 2020 – Jul 2023",
+        en: "Jul 2020 - Jul 2023",
+        id: "Jul 2020 - Jul 2023",
       },
       details: {
-        en: "Trained in computer assembly, LAN/WAN network deployment, server administration, and physical hardware troubleshooting.",
-        id: "Terlatih dalam perakitan komputer, instalasi jaringan LAN/WAN, administrasi server, dan pemecahan masalah perangkat keras.",
+        en: "Hands-on training in PC assembly, LAN/WAN networking, server administration, and hardware repair.",
+        id: "Praktik perakitan komputer, instalasi jaringan LAN/WAN, administrasi server, dan perbaikan hardware.",
       },
     },
   ],
   capabilities: [
     {
       label: {
-        en: "GENERATIVE VIDEO & DIRECTION",
-        id: "VIDEO GENERATIF & PENYUTRADARAAN",
+        en: "AI VIDEO PRODUCTION",
+        id: "PRODUKSI VIDEO AI",
       },
       items: {
-        en: "Visual Prompt Engineering, Image-to-Video (I2V) Orchestration, Character & Style Consistency Locking, Commercial TVC Production, Visual QA Auditing & Post-Production.",
-        id: "Visual Prompt Engineering, Orkestrasi Image-to-Video (I2V), Penguncian Konsistensi Karakter & Gaya, Produksi TVC Komersial, Audit Visual QA & Pascaproduksi.",
+        en: "Commercial TVC Production, Image-to-Video (I2V), Character & Product Consistency, Visual Prompting, Frame-by-Frame Visual QA, Post-Production.",
+        id: "Produksi Iklan TVC, Image-to-Video (I2V), Konsistensi Karakter & Produk, Visual Prompting, Audit Visual QA per Frame, Pascaproduksi.",
       },
     },
     {
       label: {
-        en: "AI ENGINEERING & AUTOMATION",
-        id: "REKAYASA AI & OTOMATISASI",
+        en: "CODE VIDEO & AUTOMATION",
+        id: "VIDEO KODE & OTOMATISASI",
       },
       items: {
-        en: "Code-Driven Video Engineering, Autonomous Multi-Brand Video Pipelines, Data Science, Mobile & Web Development.",
-        id: "Rekayasa Video Berbasis Kode, Pipeline Video Otomatis Multi-Brand, Data Science, Pengembangan Web & Mobile.",
+        en: "Code-Driven Motion Graphics, Episodic & Explainer Video Systems, Multi-Brand Auto-Render Pipelines, Web & Mobile Development.",
+        id: "Motion Graphic Berbasis Kode, Sistem Video Serial & Explainer, Pipeline Render Otomatis Multi-Brand, Pengembangan Web & Mobile.",
       },
     },
     {
       label: {
-        en: "TECHNICAL INFRASTRUCTURE & SOFT SKILLS",
-        id: "INFRASTRUKTUR TEKNIS & SOFT SKILLS",
+        en: "INFRASTRUCTURE & WORKFLOW",
+        id: "INFRASTRUKTUR & ALUR KERJA",
       },
       items: {
-        en: "Network Infrastructure (LAN/WAN), On-Premise Server Maintenance, Hardware Troubleshooting — Critical Observation, Analytical Decision Making, Professional Communication.",
-        id: "Infrastruktur Jaringan (LAN/WAN), Pemeliharaan Server On-Premise, Troubleshooting Hardware — Observasi Kritis, Pengambilan Keputusan Analitis, Komunikasi Profesional.",
+        en: "LAN/WAN Networking, On-Premise Server Maintenance, Hardware Troubleshooting, Technical Documentation, Direct Client Communication.",
+        id: "Jaringan LAN/WAN, Perawatan Server On-Premise, Troubleshooting Hardware, Dokumentasi Teknis, Komunikasi Langsung dengan Klien.",
       },
     },
   ],

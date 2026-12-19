@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About & Curriculum Vitae",
+  title: "Profil & CV Produser Video AI Jakarta",
   description:
-    "Profile, experience timeline, education, and dual-track AI video production capabilities of Arnata Nur Rasyid — AI Creative Technologist in Jakarta, Indonesia.",
+    "Profil, pengalaman kerja, latar belakang Informatika, dan kapabilitas produksi video AI, motion graphic berbasis kode, serta otomatisasi konten Arnata Nur Rasyid di Jakarta, Indonesia.",
   alternates: {
     canonical: "/about",
   },

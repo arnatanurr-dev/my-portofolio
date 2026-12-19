@@ -3,9 +3,9 @@ import { DiscVaultClient } from "@/components/work/DiscVaultClient";
 import { Footer } from "@/components/layout/Footer";
 
 export const metadata = {
-  title: "Works Archive — The Disc Vault",
+  title: "Arsip Karya Video AI, Motion Kode & Otomatisasi",
   description:
-    "Explore 40+ AI video productions, commercial TVCs, episodic series, product films, AI photography, and automated video pipelines by Arnata Nur Rasyid.",
+    "Lihat 19 koleksi karya nyata Arnata Nur Rasyid: iklan TVC AI (Megan Water, Jakqua, BlokMeong), motion graphic berbasis kode (Maubayar, Mauco, TokoUSD), serial Lantai 7 & Pulau X, sistem otomatisasi konten video, dan foto prewedding/studio AI.",
   alternates: {
     canonical: "/work",
   },

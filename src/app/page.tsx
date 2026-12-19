@@ -14,12 +14,29 @@ import {
   SERVICE_PILLARS,
 } from "@/data/services";
 
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ_ITEMS.map((item) => ({
+    "@type": "Question",
+    name: item.question.en,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer.en,
+    },
+  })),
+};
+
 export default function HomePage() {
   const { locale, t } = useLanguage();
   const [openFaq, setOpenFaq] = useState<string>("01");
 
   return (
     <main id="main-content" className="min-h-dvh bg-[#0b0b0e]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       {/* 1. FULL-VIEWPORT REAL-TIME 3D PRIVATE CINEMA AUDITORIUM + STATUS STRIP */}
       <CinemaExperience />
 
@@ -59,12 +76,12 @@ export default function HomePage() {
               )}
             </div>
             <h2 className="mt-3 font-serif text-4xl leading-[1.06] text-[#f4f2ed] sm:text-5xl">
-              {t("Production Capabilities", "Kapabilitas Produksi")}
+              {t("Production Services", "Layanan Produksi")}
             </h2>
             <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#9a9892]">
               {t(
-                "Two distinct video disciplines under one roof: AI Video Generation for cinematic storytelling & commercials, and Code-Driven Video for razor-sharp motion graphics & automated pipelines—delivered with full production asset folders.",
-                "Dua jalur produksi video terpisah dalam satu studio: AI Video Generation untuk sinema & iklan, serta Code-Driven Video untuk motion graphic presisi & pipeline otomatis—diserahkan lengkap bersama folder aset produksi."
+                "I handle three production tracks: AI Video Generation for realistic commercials and short films, Code-Driven Video for crisp motion graphics and explainers, and AI Automation for daily multi-brand publishing. Every project ships with the final video and an organized production folder.",
+                "Saya menangani tiga jalur produksi: AI Video Generation untuk iklan realistis dan film pendek, Code-Driven Video untuk motion graphic dan explainer tajam, serta AI Automation untuk produksi video harian otomatis. Setiap proyek diserahkan lengkap dengan video final dan folder aset produksi."
               )}
             </p>
             <div className="mt-8 flex flex-col gap-3">
@@ -169,8 +186,8 @@ export default function HomePage() {
           </div>
           <p className="max-w-md text-[14px] leading-relaxed text-[#9a9892]">
             {t(
-              "Flexible tiers from single vertical reels (1–2 day turnaround) to full commercial TVCs, custom code-driven motion suites, and automated daily pipelines.",
-              "Pilihan fleksibel mulai dari 1 reel vertikal (1–2 hari) hingga TVC komersial penuh, motion berbasis kode kustom, dan sistem otomatisasi konten harian."
+              "Transparent rates from single 15-30s vertical reels (1-2 days) to multi-video creator batches, commercial TVCs, and custom daily video automation.",
+              "Harga transparan mulai dari 1 reel vertikal 15-30 detik (1-2 hari) hingga paket kreator, iklan TVC komersial, dan sistem otomatisasi konten harian."
             )}
           </p>
         </div>
@@ -272,8 +289,8 @@ export default function HomePage() {
               </h3>
               <p className="mt-2 text-[13.5px] leading-relaxed text-[#9a9892]">
                 {t(
-                  "Bespoke cinematic campaigns delivered with final video masters plus a structured folder containing storyboard, scene breakdown, audio VO/SFX, and master visual assets.",
-                  "Kampanye sinematik khusus diserahkan lengkap berupa video master beserta folder terstruktur berisi storyboard, scene breakdown, audio VO/SFX, dan aset visual master."
+                  "Custom commercial TVCs, brand films, and episodic series delivered with final video masters and a structured folder containing the storyboard, scene breakdown, audio VO/SFX, and reference visuals.",
+                  "Iklan TVC komersial, film brand, dan serial kustom yang diserahkan lengkap dengan video master serta folder terstruktur berisi storyboard, scene breakdown, audio VO/SFX, dan aset visual."
                 )}
               </p>
             </div>
@@ -309,8 +326,8 @@ export default function HomePage() {
               </h3>
               <p className="mt-2 text-[13.5px] leading-relaxed text-[#9a9892]">
                 {t(
-                  "Programmatic code-driven motion suites or autonomous daily production systems — delivered with complete source code structure, scene breakdown, storyboards, and audio VO/SFX folders (NDA protected).",
-                  "Motion berbasis kode terprogram atau sistem produksi harian otomatis — diserahkan lengkap bersama susunan kode, scene breakdown, storyboard, dan folder audio VO/SFX (dilindungi NDA)."
+                  "Code-driven motion systems or daily automated rendering and posting pipelines. Delivered with the source code structure, scene breakdown, storyboards, and audio VO/SFX folders under NDA.",
+                  "Sistem motion berbasis kode atau pipeline render dan posting harian otomatis. Diserahkan lengkap bersama susunan kode, scene breakdown, storyboard, dan folder audio VO/SFX dengan perlindungan NDA."
                 )}
               </p>
             </div>
@@ -386,8 +403,8 @@ export default function HomePage() {
             </h2>
             <p className="mt-4 max-w-md text-[14.5px] leading-relaxed text-[#9a9892]">
               {t(
-                "Selected client commercial & automation works are obscured under NDA — full case studies are available privately upon request.",
-                "Sebagian karya komersial & sistem otomatisasi klien disamarkan demi NDA — studi kasus penuh tersedia secara privat saat diminta."
+                "Client brand names in selected commercial and automation demos are blurred under NDA. Private case studies are available on request.",
+                "Nama brand klien pada sebagian karya komersial dan demo otomatisasi disamarkan sesuai NDA. Studi kasus penuh dapat dibagikan secara privat saat diminta."
               )}
             </p>
 

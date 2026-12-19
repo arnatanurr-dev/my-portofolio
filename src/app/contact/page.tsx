@@ -220,20 +220,20 @@ function ContactBuilderContent() {
 
           <h1 className="mt-6 font-serif text-4xl leading-[1.06] text-[#f4f2ed] sm:text-6xl">
             {t(
-              "Let's Produce Your Next Visual Story",
-              "Mari Produksi Karya Visual Anda Berikutnya"
+              "Start Your Video or AI Project",
+              "Mulai Proyek Video atau AI Anda"
             )}
           </h1>
 
           {/* Free Storyboard Offer Callout */}
           <div className="mt-6 rounded border border-[#c8a46b]/35 bg-[#141418] p-5">
             <div className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#c8a46b]">
-              {t("UNSURE WHICH TRACK FITS?", "BINGUNG PILIH VIDEO GEN ATAU VIDEO KODE?")}
+              {t("UNSURE WHICH TRACK FITS?", "BINGUNG PILIH VIDEO AI ATAU VIDEO KODE?")}
             </div>
             <p className="mt-2 text-[14px] leading-relaxed text-[#d1c5b5]">
               {t(
-                "Tell us your goal — we'll recommend whether AI Video Generation or Code-Driven Video gives you the best visual ROI, plus a free 3-scene concept preview for qualified briefs.",
-                "Ceritakan tujuan Anda — kami bantu rekomendasikan apakah jalur AI Video Generation atau Code-Driven Video paling tepat, plus preview konsep 3-scene gratis untuk brief komersial."
+                "Share your goal and reference style. I will recommend whether AI Video Generation or Code-Driven Video fits your project, and provide a free 3-scene storyboard preview for commercial briefs.",
+                "Ceritakan tujuan dan referensi visual Anda. Saya bantu sarankan apakah jalur AI Video Generation atau Code-Driven Video yang paling pas, ditambah preview storyboard 3-scene gratis untuk brief komersial."
               )}
             </p>
           </div>
@@ -324,14 +324,14 @@ function ContactBuilderContent() {
           </div>
         </div>
 
-        {/* Right 7 Cols: Upgraded Smart Brief Builder (Dual Track + Synced Fastwork & Pro Rates) */}
+        {/* Right 7 Cols: Project Brief Builder */}
         <div className="rounded border border-white/[0.1] bg-[#141418] p-6 sm:p-8 lg:col-span-7">
           <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
             <div className="font-mono text-[11px] tracking-[0.14em] uppercase text-[#c8a46b]">
-              SMART BRIEF BUILDER · DUAL-TRACK INQUIRY
+              {t("PROJECT BRIEF", "BRIEF PROYEK")}
             </div>
-            <span className="font-mono text-[10px] tracking-[0.1em] text-[#9a9892]">
-              V2.1
+            <span className="font-mono text-[10px] tracking-[0.1em] uppercase text-[#9a9892]">
+              {t("WHATSAPP / EMAIL", "WHATSAPP / EMAIL")}
             </span>
           </div>
 
@@ -551,8 +551,8 @@ function ContactBuilderContent() {
 
               <p className="mt-3 font-mono text-[10.5px] tracking-[0.06em] text-[#9a9892]">
                 {t(
-                  "Typically replies within 24 hours (WIB) — no login required.",
-                  "Umumnya dibalas dalam 24 jam (WIB) — tanpa perlu login."
+                  "Replies within 24 hours (WIB). No login required.",
+                  "Dibalas dalam 24 jam (WIB). Tanpa perlu login."
                 )}
               </p>
             </div>
