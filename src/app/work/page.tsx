@@ -8,9 +8,9 @@ const SITE_URL =
   "https://arnata.web.id";
 
 export const metadata = {
-  title: "Arsip Karya Video AI, Motion Kode & Otomatisasi",
+  title: "Arsip Karya Video AI & Motion Kode",
   description:
-    "Lihat 19 koleksi karya nyata Arnata Nur Rasyid: iklan TVC AI (Megan Water, Jakqua, BlokMeong), motion graphic berbasis kode (Maubayar, Mauco, TokoUSD), serial Lantai 7 & Pulau X, sistem otomatisasi konten video, dan foto prewedding/studio AI.",
+    "Lihat 19 karya video AI, iklan TVC, motion graphic berbasis kode, serial Lantai 7 & Pulau X, otomatisasi konten, dan foto studio AI Arnata.",
   alternates: {
     canonical: "/work",
   },

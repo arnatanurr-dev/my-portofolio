@@ -5,9 +5,9 @@ const SITE_URL =
   "https://arnata.web.id";
 
 export const metadata: Metadata = {
-  title: "Profil & CV Produser Video AI Jakarta",
+  title: "Profil & CV Produser Video AI",
   description:
-    "Profil, pengalaman kerja, latar belakang Informatika, dan kapabilitas produksi video AI, motion graphic berbasis kode, serta otomatisasi konten Arnata Nur Rasyid di Jakarta, Indonesia.",
+    "Profil, pengalaman, latar Informatika, dan layanan produksi video AI, motion kode, serta otomatisasi konten oleh Arnata Nur Rasyid di Jakarta.",
   alternates: {
     canonical: "/about",
   },

@@ -38,12 +38,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default:
-      "Arnata Nur Rasyid | Jasa Video AI, Motion Kode & Otomatisasi Konten — Jakarta",
+    default: "Arnata Nur Rasyid | Jasa Video AI & Motion Kode Jakarta",
     template: "%s | Arnata Nur Rasyid",
   },
   description:
-    "Portfolio Arnata Nur Rasyid di Jakarta: jasa pembuatan video AI komersial (TVC, iklan produk, reels), video berbasis kode (motion graphic, serial, explainer), sistem otomatisasi video harian, dan foto prewedding/studio AI mulai Rp 100rb.",
+    "Jasa pembuatan video AI komersial, motion graphic berbasis kode, sistem otomatisasi video harian, dan foto studio AI di Jakarta. Mulai Rp 100rb.",
   keywords: [
     "Arnata Nur Rasyid",
     "jasa video AI Indonesia",
