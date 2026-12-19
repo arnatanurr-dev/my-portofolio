@@ -1,6 +1,11 @@
-import React, { Suspense } from "react";
+import React from "react";
 import { DiscVaultClient } from "@/components/work/DiscVaultClient";
 import { Footer } from "@/components/layout/Footer";
+import { PROJECTS, getDriveOpenUrl } from "@/data/projects";
+
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "https://arnata.web.id";
 
 export const metadata = {
   title: "Arsip Karya Video AI, Motion Kode & Otomatisasi",
@@ -11,18 +16,53 @@ export const metadata = {
   },
 };
 
+const workArchiveJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${SITE_URL}/work#collection`,
+  url: `${SITE_URL}/work`,
+  name: "Works Archive — Arnata Nur Rasyid",
+  description:
+    "19 archived AI Video Generation, Code-Driven Video, AI Automation, and AI Commercial Photography productions by Arnata Nur Rasyid.",
+  dateModified: "2026-12-20",
+  author: {
+    "@type": "Person",
+    "@id": `${SITE_URL}/#person`,
+    name: "Arnata Nur Rasyid",
+  },
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: PROJECTS.length,
+    itemListElement: PROJECTS.map((project, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "VideoObject",
+        name: project.title,
+        description: project.synopsis.en,
+        thumbnailUrl: `${SITE_URL}${project.thumbnail}`,
+        contentUrl: project.localVideo
+          ? `${SITE_URL}${project.localVideo}`
+          : getDriveOpenUrl(project),
+        uploadDate: "2026-12-19",
+        genre: project.trackLabel.en,
+        creator: {
+          "@type": "Person",
+          name: "Arnata Nur Rasyid",
+        },
+      },
+    })),
+  },
+};
+
 export default function WorkPage() {
   return (
     <main id="main-content" className="min-h-dvh bg-[#0b0b0e]">
-      <Suspense
-        fallback={
-          <div className="flex min-h-dvh items-center justify-center bg-[#0b0b0e] font-mono text-xs tracking-[0.12em] uppercase text-[#9a9892]">
-            Opening Disc Vault…
-          </div>
-        }
-      >
-        <DiscVaultClient />
-      </Suspense>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(workArchiveJsonLd) }}
+      />
+      <DiscVaultClient />
       <Footer />
     </main>
   );

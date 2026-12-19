@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useEffect, useState } from "react";
+import React, { Suspense, useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   ArrowUpRight,
@@ -106,53 +106,71 @@ const FORMAT_OPTIONS = [
   },
 ];
 
+function ContactQuerySync({
+  onSync,
+}: {
+  onSync: (pkg: string | null, storyboard: boolean) => void;
+}) {
+  const searchParams = useSearchParams();
+  const pkg = searchParams.get("package");
+  const storyboard = searchParams.get("storyboard") === "1";
+
+  useEffect(() => {
+    if (pkg || storyboard) {
+      onSync(pkg, storyboard);
+    }
+  }, [pkg, storyboard, onSync]);
+
+  return null;
+}
+
 function ContactBuilderContent() {
   const { locale, t } = useLanguage();
-  const searchParams = useSearchParams();
 
   const [projectType, setProjectType] = useState(PROJECT_TYPES[0].en);
   const [budgetRange, setBudgetRange] = useState(BUDGET_RANGES[1].en);
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [format, setFormat] = useState(FORMAT_OPTIONS[0].value);
-  const [timeline, setTimeline] = useState("1–3 Days");
+  const [timeline, setTimeline] = useState("1-3 Days");
   const [brief, setBrief] = useState("");
   const [requestStoryboard, setRequestStoryboard] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  // Sync pre-selected package / storyboard query params from Home Rate Sheet & FAQ
-  useEffect(() => {
-    if (searchParams.get("storyboard") === "1") {
-      setRequestStoryboard(true);
-    }
-    const pkg = searchParams.get("package");
-    if (pkg === "starter") {
-      setProjectType(PROJECT_TYPES[1].en);
-      setBudgetRange(BUDGET_RANGES[0].en);
-      setFormat(FORMAT_OPTIONS[0].value);
-      setTimeline("1–2 Days");
-    } else if (pkg === "creator") {
-      setProjectType(PROJECT_TYPES[1].en);
-      setBudgetRange(BUDGET_RANGES[1].en);
-      setFormat(FORMAT_OPTIONS[2].value);
-      setTimeline("3 Days");
-    } else if (pkg === "business") {
-      setProjectType(PROJECT_TYPES[1].en);
-      setBudgetRange(BUDGET_RANGES[2].en);
-      setFormat(FORMAT_OPTIONS[2].value);
-      setTimeline("5–7 Days");
-    } else if (pkg === "generative-pro") {
-      setProjectType(PROJECT_TYPES[0].en);
-      setBudgetRange(BUDGET_RANGES[3].en);
-      setFormat(FORMAT_OPTIONS[1].value);
-      setTimeline("5–7 Days");
-    } else if (pkg === "code-system") {
-      setProjectType(PROJECT_TYPES[3].en);
-      setBudgetRange(BUDGET_RANGES[4].en);
-      setFormat(FORMAT_OPTIONS[3].value);
-      setTimeline("Custom Milestone");
-    }
-  }, [searchParams]);
+  const handleQuerySync = useCallback(
+    (pkg: string | null, storyboard: boolean) => {
+      if (storyboard) {
+        setRequestStoryboard(true);
+      }
+      if (pkg === "starter") {
+        setProjectType(PROJECT_TYPES[1].en);
+        setBudgetRange(BUDGET_RANGES[0].en);
+        setFormat(FORMAT_OPTIONS[0].value);
+        setTimeline("1-2 Days");
+      } else if (pkg === "creator") {
+        setProjectType(PROJECT_TYPES[1].en);
+        setBudgetRange(BUDGET_RANGES[1].en);
+        setFormat(FORMAT_OPTIONS[2].value);
+        setTimeline("3 Days");
+      } else if (pkg === "business") {
+        setProjectType(PROJECT_TYPES[1].en);
+        setBudgetRange(BUDGET_RANGES[2].en);
+        setFormat(FORMAT_OPTIONS[2].value);
+        setTimeline("5-7 Days");
+      } else if (pkg === "generative-pro") {
+        setProjectType(PROJECT_TYPES[0].en);
+        setBudgetRange(BUDGET_RANGES[3].en);
+        setFormat(FORMAT_OPTIONS[1].value);
+        setTimeline("5-7 Days");
+      } else if (pkg === "code-system") {
+        setProjectType(PROJECT_TYPES[3].en);
+        setBudgetRange(BUDGET_RANGES[4].en);
+        setFormat(FORMAT_OPTIONS[3].value);
+        setTimeline("Custom Milestone");
+      }
+    },
+    []
+  );
 
   const buildFormattedMessage = () => {
     const header =
@@ -205,6 +223,9 @@ function ContactBuilderContent() {
 
   return (
     <div className="mx-auto max-w-[1440px] px-5 pt-28 pb-24 sm:px-8">
+      <Suspense fallback={null}>
+        <ContactQuerySync onSync={handleQuerySync} />
+      </Suspense>
       <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Left 5 Cols: Direct Studio Channels + Free Storyboard Callout */}
         <div className="lg:col-span-5">
@@ -566,15 +587,7 @@ function ContactBuilderContent() {
 export default function ContactPage() {
   return (
     <main id="main-content" className="min-h-dvh bg-[#0b0b0e]">
-      <Suspense
-        fallback={
-          <div className="flex min-h-dvh items-center justify-center bg-[#0b0b0e] font-mono text-xs tracking-[0.12em] uppercase text-[#9a9892]">
-            Loading Smart Brief Builder…
-          </div>
-        }
-      >
-        <ContactBuilderContent />
-      </Suspense>
+      <ContactBuilderContent />
       <Footer />
     </main>
   );

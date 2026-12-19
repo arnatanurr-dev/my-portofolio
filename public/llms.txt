@@ -1,33 +1,16 @@
 # Arnata Nur Rasyid — AI Video Producer & Creative Technologist
 
-> Official portfolio and service directory of Arnata Nur Rasyid, based in Jakarta, Indonesia. Website: https://arnata.web.id
+> Official portfolio and service directory of Arnata Nur Rasyid (Jakarta, Indonesia): AI Video Generation, Code-Driven Video, AI Automation Systems, and AI Commercial Photography. Packages start from Rp 100,000.
 
-## Summary
-Arnata Nur Rasyid is an AI video producer and creative technologist (Informatics undergraduate at Universitas Bina Sarana Informatika, Jakarta). He produces commercial AI videos, code-driven motion graphics and series, automated daily video pipelines, and AI commercial/prewedding photography for brands, creators, and agencies in Indonesia and worldwide.
+## Main Pages
+- [Home & Production Packages](https://arnata.web.id/): Interactive 3D screening room, 3 production tracks, comparison table, starting packages (Rp 100rb - Rp 850rb), 4-step workflow, and FAQ.
+- [Works Archive (19 Collections)](https://arnata.web.id/work): Filterable archive across AI Video Generation (10), Code-Driven Video (7), AI Automation (1), and AI Commercial Photo (1) plus uncropped Before/After photography comparisons.
+- [About & Curriculum Vitae](https://arnata.web.id/about): Background, experience at PT. Megan Intelegensi Teknologi and PT. Mega Artha Caraka, Informatics degree at Universitas Bina Sarana Informatika, and downloadable CV.
+- [Contact & Project Brief](https://arnata.web.id/contact): Direct WhatsApp (+62 813-2207-8506), Email (arnatanurr@gmail.com), and structured brief form with replies within 24 hours (WIB).
+- [Complete Catalog for AI Crawlers](https://arnata.web.id/llms-full.txt): Full structured list of all 19 works, pricing tiers, deliverables, and FAQs.
 
-## Core Services
-1. **AI Video Generation**: Commercial TVCs, product ads (apparel, automotive, horology, SaaS), AI short films, and character dramas using Image-to-Video (I2V) workflows with locked face, wardrobe, and product label consistency.
-2. **Code-Driven Video**: Motion graphics, UI animations, serialized vertical series (Lantai 7, Pulau X, Story Local), and 16-video visual explainers built programmatically for crisp typography and exact brand colors.
-3. **AI Automation Systems**: End-to-end daily video production and multi-platform auto-posting pipelines (proven capacity: 3 brands, 9 videos/day, 18 accounts across 6 platforms, up to 108 posts/day; internal client details protected under NDA).
-4. **AI Commercial & Prewedding Photography**: Studio portraits and prewedding photos across 9 client projects (27 finished outputs) preserving natural facial structure and skin texture.
-
-## Starting Packages & Turnaround
-- **Starter (Rp 100.000, 1-2 days, 1x revision)**: 1 vertical video (TikTok/Reels, 15-30s) via AI Video Generation or Code-Driven Motion, voiceover, subtitles, royalty-free BGM, and production handoff folder.
-- **Creator (Rp 350.000, 3 days, 2x revisions)**: 3 vertical videos (15-30s) OR 1 horizontal video (up to 1 minute), full scriptwriting, AI voiceover, dynamic captions, BGM, and complete production folder.
-- **Business (Rp 850.000, 5-7 days, 3x revisions)**: 5 vertical videos (15-30s) OR 2 horizontal videos (up to 2 minutes), AI avatar presenter support, commercial ad copywriting, editing, Visual QA, and complete source/production folder.
-- **Custom Commercial TVC & Automation Systems (from Rp 1.500.000+ / custom quote)**: Full brand TVCs, episodic series, or custom automated multi-brand video pipelines.
-
-## Deliverables
-Every video project ships with the final video master (16:9 or 9:16) plus an organized Google Drive production folder containing the storyboard, scene breakdown, audio VO/SFX, visual assets, and source code structure (for code-driven projects).
-
-## Key Pages
-- Home & Interactive 3D Screening Room: https://arnata.web.id/
-- Works Archive (19 Collections): https://arnata.web.id/work
-- About & CV: https://arnata.web.id/about
-- Project Brief & Contact: https://arnata.web.id/contact
-
-## Direct Contact
-- Location: Jakarta, Indonesia
-- WhatsApp: +62 813-2207-8506 (https://wa.me/6281322078506)
-- Email: arnatanurr@gmail.com
-- Response time: Within 24 hours (WIB)
+## Key Facts
+- Location: Jakarta, Indonesia (serves Indonesia and international clients in Indonesian and English).
+- Track record: 40+ completed video productions, 20+ serialized episodes, 9 commercial photography clients (27 final outputs), and an automated multi-brand pipeline producing 9 short videos/day across 3 brands and 18 accounts on 6 platforms.
+- Deliverables: Every video order includes the final 16:9 or 9:16 master video plus an organized Google Drive folder containing storyboard, scene breakdown, audio VO/SFX, visual assets, and source code structure (for code-driven videos).
+- Last updated: 2026-12-20

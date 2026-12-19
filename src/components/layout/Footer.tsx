@@ -12,8 +12,16 @@ export function Footer() {
   return (
     <footer className="border-t border-white/[0.08] bg-[#0b0b0e]">
       <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-6 px-5 py-8 sm:px-8 md:flex-row md:items-center">
-        <div className="font-mono text-[11px] tracking-[0.06em] text-[#9a9892]">
-          © 2026 {PROFILE.name} — {PROFILE.location}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] tracking-[0.06em] text-[#9a9892]">
+          <span>
+            © 2026 {PROFILE.name} — {PROFILE.location}
+          </span>
+          <span aria-hidden="true" className="text-white/20">
+            ·
+          </span>
+          <time dateTime="2026-12-20" className="text-[#9a9892]/80">
+            {t("Updated Dec 2026", "Diperbarui Des 2026")}
+          </time>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] tracking-[0.06em] text-[#9a9892]">

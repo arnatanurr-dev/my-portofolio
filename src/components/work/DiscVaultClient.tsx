@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import {
@@ -29,46 +29,59 @@ import { PROFILE } from "@/data/profile";
 import { useLanguage } from "@/context/LanguageContext";
 import { BeforeAfterSlider } from "./BeforeAfterSlider";
 
+function UrlFilterSync({
+  onSync,
+}: {
+  onSync: (track: VideoTrack | null, cat: ProjectCategory | null) => void;
+}) {
+  const searchParams = useSearchParams();
+  const trackParam = searchParams.get("track") as VideoTrack | null;
+  const catParam = searchParams.get("category") as ProjectCategory | null;
+
+  useEffect(() => {
+    const validTrack =
+      trackParam && TRACK_FILTERS.some((tr) => tr.id === trackParam)
+        ? trackParam
+        : null;
+    const validCat =
+      catParam && CATEGORY_FILTERS.some((c) => c.id === catParam)
+        ? catParam
+        : null;
+    if (validTrack || validCat) {
+      onSync(validTrack, validCat);
+    }
+  }, [trackParam, catParam, onSync]);
+
+  return null;
+}
+
 export function DiscVaultClient() {
   const { locale, t } = useLanguage();
-  const searchParams = useSearchParams();
-  const initialCat = searchParams.get("category") as ProjectCategory | null;
-  const initialTrack = searchParams.get("track") as VideoTrack | null;
 
-  const [selectedTrack, setSelectedTrack] = useState<"all" | VideoTrack>(
-    initialTrack && TRACK_FILTERS.some((tr) => tr.id === initialTrack)
-      ? initialTrack
-      : "all"
-  );
+  const [selectedTrack, setSelectedTrack] = useState<"all" | VideoTrack>("all");
   const [selectedCategory, setSelectedCategory] = useState<
     "all" | ProjectCategory
-  >(
-    initialCat && CATEGORY_FILTERS.some((c) => c.id === initialCat)
-      ? initialCat
-      : "all"
+  >("all");
+  const [activeProject, setActiveProject] = useState<PortfolioProject>(
+    PROJECTS[0]
   );
-  const [activeProject, setActiveProject] = useState<PortfolioProject>(() => {
-    const startTrack =
-      initialTrack && TRACK_FILTERS.some((tr) => tr.id === initialTrack)
-        ? initialTrack
-        : "all";
-    const startCat =
-      initialCat && CATEGORY_FILTERS.some((c) => c.id === initialCat)
-        ? initialCat
-        : "all";
-    return (
-      PROJECTS.find(
-        (p) =>
-          (startTrack === "all" || p.videoTrack === startTrack) &&
-          (startCat === "all" || p.category === startCat)
-      ) ?? PROJECTS[0]
-    );
-  });
   const [sourceMode, setSourceMode] = useState<"local" | "drive">("local");
   const [isLoadingDisc, setIsLoadingDisc] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
+
+  const handleUrlSync = useCallback(
+    (track: VideoTrack | null, cat: ProjectCategory | null) => {
+      if (track) {
+        setSelectedTrack(track);
+        setSelectedCategory(cat ?? "all");
+      } else if (cat) {
+        setSelectedCategory(cat);
+      }
+    },
+    []
+  );
 
   const filteredProjects = useMemo(() => {
     return PROJECTS.filter((p) => {
@@ -90,17 +103,6 @@ export function DiscVaultClient() {
     () => filteredProjects.filter((p) => p.orientation === "9:16"),
     [filteredProjects]
   );
-
-  // Sync URL query param changes (e.g. navigating from Home Track links)
-  useEffect(() => {
-    if (initialTrack && TRACK_FILTERS.some((tr) => tr.id === initialTrack)) {
-      setSelectedTrack(initialTrack);
-      setSelectedCategory("all");
-    }
-    if (initialCat && CATEGORY_FILTERS.some((c) => c.id === initialCat)) {
-      setSelectedCategory(initialCat);
-    }
-  }, [initialTrack, initialCat]);
 
   // Automatically sync Optical Deck 01 top player whenever active filter excludes current disc
   useEffect(() => {
@@ -199,6 +201,9 @@ export function DiscVaultClient() {
 
   return (
     <div className="mx-auto max-w-[1440px] overflow-x-clip px-4 pt-24 pb-20 sm:px-8 sm:pt-28">
+      <Suspense fallback={null}>
+        <UrlFilterSync onSync={handleUrlSync} />
+      </Suspense>
       {/* Header Band */}
       <div className="flex flex-col items-start justify-between gap-6 border-b border-white/[0.08] pb-8 md:flex-row md:items-end">
         <div>

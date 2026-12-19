@@ -106,6 +106,17 @@ const structuredDataGraph = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Arnata Nur Rasyid",
+      description:
+        "Portfolio and service directory for AI Video Generation, Code-Driven Video, AI Automation Systems, and AI Commercial Photography by Arnata Nur Rasyid in Jakarta, Indonesia.",
+      inLanguage: ["id-ID", "en-US"],
+      dateModified: "2026-12-20",
+      publisher: { "@id": `${SITE_URL}/#person` },
+    },
+    {
       "@type": "Person",
       "@id": `${SITE_URL}/#person`,
       name: "Arnata Nur Rasyid",
@@ -114,6 +125,10 @@ const structuredDataGraph = {
       email: "mailto:arnatanurr@gmail.com",
       telephone: "+62-813-2207-8506",
       image: `${SITE_URL}/images/portrait.jpg`,
+      sameAs: [
+        "https://github.com/arnatanurr-dev",
+        "https://drive.google.com/drive/folders/19yhGXnTHH8mN7nYX97GrW-FJWR-NO6nd",
+      ],
       address: {
         "@type": "PostalAddress",
         addressLocality: "Jakarta",

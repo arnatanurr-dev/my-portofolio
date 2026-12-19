@@ -168,6 +168,104 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+
+        {/* Scannable Track Comparison Table (GEO / AI-Search Citability Structure) */}
+        <div className="mt-14 overflow-x-auto border border-white/[0.08] bg-[#101014]">
+          <table className="w-full min-w-[620px] border-collapse text-left text-[13px]">
+            <caption className="sr-only">
+              {t(
+                "Comparison of AI Video Generation, Code-Driven Video, AI Automation, and AI Commercial Photography tracks by Arnata Nur Rasyid",
+                "Perbandingan jalur AI Video Generation, Code-Driven Video, AI Automation, dan Foto Komersial AI oleh Arnata Nur Rasyid"
+              )}
+            </caption>
+            <thead>
+              <tr className="border-b border-white/[0.08] bg-[#141418] font-mono text-[10px] tracking-[0.12em] uppercase text-[#c8a46b]">
+                <th scope="col" className="px-5 py-3.5 font-medium">
+                  {t("Production Track", "Jalur Produksi")}
+                </th>
+                <th scope="col" className="px-5 py-3.5 font-medium">
+                  {t("Best Use Cases", "Paling Cocok Untuk")}
+                </th>
+                <th scope="col" className="px-5 py-3.5 font-medium">
+                  {t("Turnaround", "Estimasi Waktu")}
+                </th>
+                <th scope="col" className="px-5 py-3.5 font-medium">
+                  {t("Starting Rate", "Mulai Dari")}
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/[0.08] text-[#d1c5b5]">
+              <tr>
+                <th scope="row" className="px-5 py-3.5 font-medium text-[#f4f2ed]">
+                  AI Video Generation
+                </th>
+                <td className="px-5 py-3.5 text-[#9a9892]">
+                  {t(
+                    "Commercial TVCs, product macro ads, AI short films, character dramas",
+                    "Iklan TVC komersial, iklan produk, film pendek AI, drama karakter"
+                  )}
+                </td>
+                <td className="px-5 py-3.5 font-mono text-[11.5px]">
+                  {t("1-7 Days", "1-7 Hari")}
+                </td>
+                <td className="px-5 py-3.5 font-mono text-[11.5px] text-[#c8a46b]">
+                  Rp 100rb
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" className="px-5 py-3.5 font-medium text-[#f4f2ed]">
+                  Code-Driven Video
+                </th>
+                <td className="px-5 py-3.5 text-[#9a9892]">
+                  {t(
+                    "Brand motion graphics, UI animations, explainers, serialized vertical series",
+                    "Motion graphic brand, animasi UI, video explainer, serial vertikal"
+                  )}
+                </td>
+                <td className="px-5 py-3.5 font-mono text-[11.5px]">
+                  {t("1-7 Days", "1-7 Hari")}
+                </td>
+                <td className="px-5 py-3.5 font-mono text-[11.5px] text-[#c8a46b]">
+                  Rp 100rb
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" className="px-5 py-3.5 font-medium text-[#f4f2ed]">
+                  AI Automation
+                </th>
+                <td className="px-5 py-3.5 text-[#9a9892]">
+                  {t(
+                    "Daily multi-brand video rendering and scheduled multi-platform posting (up to 9 videos/day)",
+                    "Render video harian multi-brand dan posting otomatis terjadwal (hingga 9 video/hari)"
+                  )}
+                </td>
+                <td className="px-5 py-3.5 font-mono text-[11.5px]">
+                  {t("Custom Milestone", "Milestone Kustom")}
+                </td>
+                <td className="px-5 py-3.5 font-mono text-[11.5px] text-[#c8a46b]">
+                  {t("Custom Quote", "Harga Kustom")}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" className="px-5 py-3.5 font-medium text-[#f4f2ed]">
+                  {t("AI Commercial Photo", "Foto Komersial AI")}
+                </th>
+                <td className="px-5 py-3.5 text-[#9a9892]">
+                  {t(
+                    "Prewedding portraits, editorial studio photos with face preservation (9 clients delivered)",
+                    "Foto prewedding dan potret studio dengan wajah asli terjaga (9 klien selesai)"
+                  )}
+                </td>
+                <td className="px-5 py-3.5 font-mono text-[11.5px]">
+                  {t("1-3 Days", "1-3 Hari")}
+                </td>
+                <td className="px-5 py-3.5 font-mono text-[11.5px] text-[#c8a46b]">
+                  {t("On Request", "Sesuai Paket")}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       {/* 4. PRODUCTION PACKAGES & RATE SHEET (Approved Stitch Dark Cinema Layout) */}
