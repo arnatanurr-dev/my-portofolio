@@ -6,9 +6,15 @@ export type ProjectCategory =
   | "product-motion"
   | "explainer"
   | "automation"
-  | "photo";
+  | "photo"
+  | "web-app";
 
-export type VideoTrack = "generative" | "code" | "automation" | "photo";
+export type VideoTrack =
+  | "generative"
+  | "code"
+  | "automation"
+  | "photo"
+  | "webapp";
 
 export interface PortfolioProject {
   id: string;
@@ -46,6 +52,19 @@ export interface PortfolioProject {
     consistencyApproach: BilingualText;
     visualQA: BilingualText;
     deliverable: string;
+  };
+  /** Dedicated software engineering case-study format for Web & Mobile App projects */
+  appCaseStudy?: {
+    buildCode: string;
+    role: BilingualText;
+    domain: BilingualText;
+    chromeLabel?: string;
+    stackTag: string;
+    techStack: string[];
+    coreModules: BilingualText[];
+    architecture: BilingualText;
+    platformScope: BilingualText;
+    footerBadge: BilingualText;
   };
 }
 
@@ -96,6 +115,11 @@ export const TRACK_FILTERS: {
     label: { en: "AI Commercial Photo", id: "Foto Komersial AI" },
     engines: "9 Clients · Before / After",
   },
+  {
+    id: "webapp",
+    label: { en: "Web & Mobile Apps", id: "Aplikasi Web & Mobile" },
+    engines: "Next.js · React · Flutter · Supabase",
+  },
 ];
 
 export const CATEGORY_FILTERS: {
@@ -126,6 +150,10 @@ export const CATEGORY_FILTERS: {
   {
     id: "photo",
     label: { en: "AI Commercial Photo", id: "Foto Komersial AI" },
+  },
+  {
+    id: "web-app",
+    label: { en: "Web & Mobile Apps", id: "Aplikasi Web & Mobile" },
   },
 ];
 
@@ -994,6 +1022,520 @@ export const PROJECTS: PortfolioProject[] = [
       },
       deliverable:
         "4 Product Ad Variations (01-03 + 1.2M) + Production Folder (Scene Breakdown, Audio SFX, Visual Assets)",
+    },
+  },
+
+  // ========================
+  // WEB & MOBILE APP DEMOS (FULL-STACK & FLUTTER PORTFOLIO)
+  // ========================
+  {
+    id: "vuelens-admin-panel",
+    discNumber: "DISC 20",
+    slug: "vuelens-admin-panel",
+    title: "VueLens — E-Commerce Admin Panel",
+    subtitle: {
+      en: "Next.js + Supabase Optical Retail Backoffice · 16:9",
+      id: "Panel Admin E-Commerce Optik Next.js + Supabase · 16:9",
+    },
+    category: "web-app",
+    categoryLabel: { en: "Web Application", id: "Aplikasi Web" },
+    videoTrack: "webapp",
+    trackLabel: { en: "Web & Mobile Apps", id: "Aplikasi Web & Mobile" },
+    year: "2025",
+    duration: "01:04",
+    aspectRatio: "16:9",
+    orientation: "16:9",
+    productionMethod: { en: "Next.js Full-Stack", id: "Full-Stack Next.js" },
+    featuredInCinema: false,
+    accentHex: "#10b981",
+    localVideo: "/videos/demos/01a-vuelens-admin-panel.mp4",
+    thumbnail: "/videos/demos/01a-vuelens-admin-panel.jpg",
+    driveFolderId: "1jpLEBhcjdT211aQ1Lrg4-pHLpzMthIDw",
+    synopsis: {
+      en: "Full-stack backoffice dashboard for the VueLens eyewear platform featuring revenue area charts, order status breakdown, product catalog CRUD, order fulfillment, customer management, voucher & promo banner controls, optical store locations, and live customer support chat.",
+      id: "Dashboard admin full-stack untuk platform e-commerce kacamata VueLens dengan grafik pendapatan real-time, analitik status pesanan, manajemen katalog produk, pemrosesan order, data pelanggan, pengaturan voucher & banner promo, cabang toko optik, hingga live support chat.",
+    },
+    breakdown: {
+      toolsAndPipeline:
+        "Next.js App Router · TypeScript · Tailwind CSS · Supabase Auth & PostgreSQL · Recharts",
+      consistencyApproach: {
+        en: "Shared Supabase database schema connecting the web admin panel and VueLens Flutter mobile storefront in real time.",
+        id: "Skema database Supabase terpadu yang menghubungkan panel admin web dan aplikasi mobile Flutter VueLens secara real-time.",
+      },
+      visualQA: {
+        en: "Verified end-to-end admin walkthrough across Login, Dashboard Analytics, Products, Orders, Customers, Vouchers, Banners, Stores, and Live Chat.",
+        id: "Terverifikasi menyeluruh dari Login, Analitik Dashboard, Produk, Pesanan, Pelanggan, Voucher, Banner, Toko, hingga Live Chat.",
+      },
+      deliverable:
+        "Next.js Web Admin Panel + Supabase Schema + Full Walkthrough Demo (1280×720)",
+    },
+    appCaseStudy: {
+      buildCode: "BUILD 01",
+      role: { en: "Full-Stack Developer", id: "Full-Stack Developer" },
+      domain: { en: "Optical E-Commerce", id: "E-Commerce Optik" },
+      chromeLabel: "vuelens-admin · dashboard",
+      stackTag: "Next.js · Supabase",
+      techStack: [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Supabase",
+        "PostgreSQL",
+        "Recharts",
+      ],
+      coreModules: [
+        { en: "Revenue & Category Analytics", id: "Analitik Omzet & Kategori" },
+        { en: "Product Catalog CRUD", id: "Manajemen Katalog Produk" },
+        { en: "Order Fulfillment Pipeline", id: "Pemrosesan & Status Pesanan" },
+        { en: "Customer & Voucher Manager", id: "Kelola Pelanggan & Voucher" },
+        { en: "Optical Store Locator", id: "Manajemen Cabang Toko Optik" },
+        { en: "Live Support Chat", id: "Live Support Chat Pelanggan" },
+      ],
+      architecture: {
+        en: "Shared Supabase PostgreSQL schema and Auth layer synchronizing the Next.js Admin Panel with the VueLens Flutter mobile app in real time.",
+        id: "Skema PostgreSQL dan Supabase Auth terpadu yang menyinkronkan Panel Admin Next.js dengan aplikasi mobile Flutter VueLens secara real-time.",
+      },
+      platformScope: {
+        en: "Web Backoffice · Role-Based Admin Auth · Full-Stack Capstone Project",
+        id: "Backoffice Web · Autentikasi Admin · Proyek Capstone Full-Stack",
+      },
+      footerBadge: { en: "FULL-STACK WEB APP", id: "APLIKASI WEB FULL-STACK" },
+    },
+  },
+  {
+    id: "vuelens-mobile-app",
+    discNumber: "DISC 21",
+    slug: "vuelens-mobile-app",
+    title: "VueLens — Optical Mobile App",
+    subtitle: {
+      en: "Flutter Eyewear Storefront & Virtual Try-On · 9:16",
+      id: "Aplikasi Mobile Optik & Virtual Try-On Flutter · 9:16",
+    },
+    category: "web-app",
+    categoryLabel: { en: "Mobile Application", id: "Aplikasi Mobile" },
+    videoTrack: "webapp",
+    trackLabel: { en: "Web & Mobile Apps", id: "Aplikasi Web & Mobile" },
+    year: "2025",
+    duration: "01:14",
+    aspectRatio: "9:16",
+    orientation: "9:16",
+    productionMethod: { en: "Flutter + Supabase", id: "Flutter + Supabase" },
+    featuredInCinema: false,
+    accentHex: "#22c55e",
+    localVideo: "/videos/demos/01b-vuelens-mobile.mp4",
+    thumbnail: "/videos/demos/01b-vuelens-mobile.jpg",
+    driveFileId: "1QUz9FiAiN0TQoP2g-xeGwxHVuLpnX8Uq",
+    driveFolderId: "1jpLEBhcjdT211aQ1Lrg4-pHLpzMthIDw",
+    synopsis: {
+      en: "Dark-themed Flutter eyewear shopping app with personalized frame onboarding, category browsing (Square, Round, Rectangle, Geometric), Virtual Try-On camera upload, store locator, multi-courier checkout (Instant, Same Day, Regular), voucher redemption, and order tracking.",
+      id: "Aplikasi belanja kacamata Flutter bertema gelap dengan onboarding rekomendasi frame personal, katalog per bentuk frame, fitur Virtual Try-On, pencarian cabang optik, checkout multi-kurir (Instant, Same Day, Regular), voucher diskon, dan pelacakan pesanan.",
+    },
+    breakdown: {
+      toolsAndPipeline:
+        "Flutter · Dart · Supabase Auth & Storage · Virtual Try-On Flow · E-Commerce Checkout",
+      consistencyApproach: {
+        en: "Synchronized product inventory, pricing, vouchers, and order updates directly with the VueLens Next.js Admin Panel.",
+        id: "Sinkronisasi langsung stok produk, harga, voucher, dan status pesanan dengan VueLens Next.js Admin Panel.",
+      },
+      visualQA: {
+        en: "Recorded directly on Android device covering Onboarding, Auth, Home Catalog, Virtual Try-On, and Delivery/Store Pickup Checkout.",
+        id: "Direkam langsung di perangkat Android mencakup Onboarding, Login, Katalog Utama, Virtual Try-On, serta Checkout Delivery & Store Pickup.",
+      },
+      deliverable:
+        "Android APK Build + Flutter Source Code + Device Walkthrough Video (9:16)",
+    },
+    appCaseStudy: {
+      buildCode: "BUILD 02",
+      role: { en: "Mobile App Developer", id: "Mobile App Developer" },
+      domain: { en: "E-Commerce", id: "E-Commerce" },
+      stackTag: "Flutter · Supabase",
+      techStack: [
+        "Flutter",
+        "Dart",
+        "Supabase",
+        "Virtual Try-On",
+        "REST API",
+        "Android APK",
+      ],
+      coreModules: [
+        { en: "Personalized Frame Onboarding", id: "Onboarding Rekomendasi Frame" },
+        { en: "Category & Shape Filter", id: "Filter Katalog Bentuk Frame" },
+        { en: "Virtual Try-On Camera Flow", id: "Alur Kamera Virtual Try-On" },
+        { en: "Delivery & Store Pickup", id: "Checkout Kurir & Ambil di Toko" },
+        { en: "Voucher & Discount Engine", id: "Sistem Voucher & Diskon" },
+        { en: "Optical Branch Locator", id: "Pencarian Lokasi Cabang Optik" },
+      ],
+      architecture: {
+        en: "Flutter dark-mode mobile client connected directly to the shared VueLens Supabase backend for live inventory, voucher validation, and order sync.",
+        id: "Aplikasi mobile Flutter mode gelap yang terhubung langsung ke backend Supabase VueLens untuk sinkronisasi stok, voucher, dan pesanan.",
+      },
+      platformScope: {
+        en: "Android Mobile App (APK Release) · Paired with VueLens Web Admin",
+        id: "Aplikasi Mobile Android (Rilis APK) · Terintegrasi dengan Admin Web VueLens",
+      },
+      footerBadge: { en: "FLUTTER MOBILE APP", id: "APLIKASI MOBILE FLUTTER" },
+    },
+  },
+  {
+    id: "sistem-penggajian-3portal",
+    discNumber: "DISC 22",
+    slug: "sistem-penggajian-3portal",
+    title: "Sistem Penggajian (3-Portal HRIS)",
+    subtitle: {
+      en: "Admin HR, Auditor & Employee ESS Payroll Suite · 16:9",
+      id: "Sistem Penggajian 3 Portal: Admin HR, Auditor & Karyawan · 16:9",
+    },
+    category: "web-app",
+    categoryLabel: { en: "Web Application", id: "Aplikasi Web" },
+    videoTrack: "webapp",
+    trackLabel: { en: "Web & Mobile Apps", id: "Aplikasi Web & Mobile" },
+    year: "2025",
+    duration: "00:57",
+    aspectRatio: "16:9",
+    orientation: "16:9",
+    productionMethod: { en: "React + TypeScript", id: "React + TypeScript" },
+    featuredInCinema: false,
+    accentHex: "#6366f1",
+    localVideo: "/videos/demos/02-sistem-penggajian.mp4",
+    thumbnail: "/videos/demos/02-sistem-penggajian.jpg",
+    synopsis: {
+      en: "Role-based enterprise payroll web application built in React, TypeScript, and Vite featuring three distinct portals: Admin HR (directory, payroll calculation console, approvals, bank disbursement), Finance Auditor (analytics, audit trail, PPh 21 tax compliance), and Employee ESS (payslips, attendance, leave).",
+      id: "Aplikasi web penggajian berbasis peran (React, TypeScript, Vite) dengan tiga portal terpisah: Admin HR (direktori karyawan, konsol hitung gaji, persetujuan, transfer bank), Auditor Keuangan (analitik, jejak audit, kepatuhan PPh 21), serta Employee ESS (slip gaji, absensi, cuti).",
+    },
+    breakdown: {
+      toolsAndPipeline:
+        "React · TypeScript · Vite · Tailwind CSS · Role-Based Access Control (3 Portals)",
+      consistencyApproach: {
+        en: "Unified component design system and consistent Rupiah payroll state across Admin HR, Auditor, and Employee views.",
+        id: "Sistem komponen antarmuka seragam dan kalkulasi nominal Rupiah yang konsisten di portal Admin HR, Auditor, dan Karyawan.",
+      },
+      visualQA: {
+        en: "Recorded end-to-end walkthrough covering role switching across all three portals, payroll processing, audit logs, and employee payslips.",
+        id: "Rekaman demo menyeluruh mencakup perpindahan 3 peran portal, proses payroll, log audit keuangan, dan slip gaji karyawan.",
+      },
+      deliverable:
+        "React + TypeScript Web App (3 Role Portals) + Full HD Demo Recording (1280×720)",
+    },
+    appCaseStudy: {
+      buildCode: "BUILD 03",
+      role: { en: "Full-Stack Developer", id: "Full-Stack Developer" },
+      domain: { en: "Enterprise HRIS", id: "HRIS & Payroll" },
+      chromeLabel: "sistem-penggajian · 3-portal",
+      stackTag: "React · TypeScript",
+      techStack: [
+        "React 18",
+        "TypeScript",
+        "Vite",
+        "Supabase",
+        "Chart.js",
+        "jsPDF",
+        "Vitest",
+      ],
+      coreModules: [
+        { en: "3-Portal RBAC (HR, Auditor, ESS)", id: "3 Portal RBAC (HR, Auditor, ESS)" },
+        { en: "Automated Payroll & PPh 21 Engine", id: "Mesin Hitung Gaji & PPh 21" },
+        { en: "Approval Center & Claim History", id: "Pusat Persetujuan & Histori Klaim" },
+        { en: "PDF Payslip & Bank Disbursement", id: "Slip Gaji PDF & Ekspor Bank" },
+        { en: "Audit Trail & Anomaly Detection", id: "Jejak Audit & Deteksi Anomali" },
+        { en: "Live DB Query Latency Profiler", id: "Profiler Latensi Query Database" },
+      ],
+      architecture: {
+        en: "Modular React + TypeScript SPA backed by Supabase PostgreSQL with dedicated unit-tested payroll calculation utilities, audit logger, and live query profiler.",
+        id: "SPA React + TypeScript modular berbasis Supabase PostgreSQL dengan mesin kalkulasi payroll teruji (Vitest), audit logger, dan profiler query real-time.",
+      },
+      platformScope: {
+        en: "Web Application (3 Role Portals) · Competency Certification (SKKNI) Suite",
+        id: "Aplikasi Web (3 Portal Peran) · Proyek Uji Kompetensi Analisis Program (SKKNI)",
+      },
+      footerBadge: { en: "ENTERPRISE WEB APP", id: "APLIKASI WEB HRIS" },
+    },
+  },
+  {
+    id: "kampushub-social-app",
+    discNumber: "DISC 23",
+    slug: "kampushub-social-app",
+    title: "KampusHUB — Campus Social App",
+    subtitle: {
+      en: "Neo-Brutalist University Community & DM App · 9:16",
+      id: "Aplikasi Jejaring Sosial Kampus Neo-Brutalist · 9:16",
+    },
+    category: "web-app",
+    categoryLabel: { en: "Mobile Application", id: "Aplikasi Mobile" },
+    videoTrack: "webapp",
+    trackLabel: { en: "Web & Mobile Apps", id: "Aplikasi Web & Mobile" },
+    year: "2025",
+    duration: "00:49",
+    aspectRatio: "9:16",
+    orientation: "9:16",
+    productionMethod: { en: "Flutter + GetX", id: "Flutter + GetX" },
+    featuredInCinema: false,
+    accentHex: "#f59e0b",
+    localVideo: "/videos/demos/03-kampushub.mp4",
+    thumbnail: "/videos/demos/03-kampushub.jpg",
+    synopsis: {
+      en: "Campus social network built with Flutter, GetX, and Supabase using a bold Neo-Brutalist visual identity. Supports campus timeline feeds, post detail & threaded comments, trending topics & hashtags in Explore, post composer, notifications, direct messaging with quoted post cards, and student profiles.",
+      id: "Aplikasi media sosial mahasiswa berbasis Flutter, GetX, dan Supabase dengan desain Neo-Brutalist yang tegas. Mendukung timeline kampus, detail postingan & komentar, eksplorasi topik & tagar tren, buat postingan, notifikasi, pesan langsung (DM) dengan kutipan postingan, serta profil mahasiswa.",
+    },
+    breakdown: {
+      toolsAndPipeline:
+        "Flutter · GetX State Management · Supabase Auth, Realtime & Storage · Neo-Brutalist UI",
+      consistencyApproach: {
+        en: "High-contrast thick borders, crisp typography, and reactive GetX controllers across Home, Explore, Composer, Inbox, and Profile.",
+        id: "Garis tepi kontras tinggi, tipografi tajam, dan controller reaktif GetX di seluruh tab Home, Explore, Buat Post, Inbox, dan Profil.",
+      },
+      visualQA: {
+        en: "Walkthrough verified across Authentication, Timeline & Post Detail, Trending Hashtags, Create Post, Direct Chat Room, and Student Profile.",
+        id: "Terverifikasi penuh dari Login, Timeline & Detail Post, Tagar Tren, Buat Postingan, Ruang Chat DM, hingga Profil Mahasiswa.",
+      },
+      deliverable:
+        "Flutter Cross-Platform App (Android / Web) + Portrait Walkthrough Video (9:16)",
+    },
+    appCaseStudy: {
+      buildCode: "BUILD 04",
+      role: { en: "Mobile App Developer", id: "Mobile App Developer" },
+      domain: { en: "Campus Social", id: "Sosial Kampus" },
+      stackTag: "Flutter · GetX",
+      techStack: [
+        "Flutter",
+        "Dart",
+        "GetX",
+        "Supabase",
+        "Realtime Chat",
+        "Neo-Brutalism UI",
+      ],
+      coreModules: [
+        { en: "Campus Timeline & Upvotes", id: "Timeline Kampus & Upvote" },
+        { en: "Post Detail & Threaded Replies", id: "Detail Postingan & Komentar" },
+        { en: "Explore & Trending Hashtags", id: "Eksplorasi & Tagar Tren" },
+        { en: "Direct Chat & Quoted Posts", id: "Chat DM & Kartu Kutipan Post" },
+        { en: "Activity Notifications Inbox", id: "Kotak Masuk Notifikasi Aktivitas" },
+        { en: "Student Profile & Feed History", id: "Profil Mahasiswa & Riwayat Post" },
+      ],
+      architecture: {
+        en: "Reactive GetX controllers paired with Supabase Auth, PostgreSQL relational posts/comments/messages tables, and a bold Neo-Brutalist design language.",
+        id: "Controller reaktif GetX yang dipadukan dengan Supabase Auth, relasi tabel postingan/komentar/pesan PostgreSQL, serta sistem desain Neo-Brutalist.",
+      },
+      platformScope: {
+        en: "Cross-Platform Flutter App (Android & Web) · University Community Project",
+        id: "Aplikasi Flutter Lintas Platform (Android & Web) · Proyek Komunitas Kampus",
+      },
+      footerBadge: { en: "FLUTTER MOBILE APP", id: "APLIKASI MOBILE FLUTTER" },
+    },
+  },
+  {
+    id: "sinterkas-pos-inventory",
+    discNumber: "DISC 24",
+    slug: "sinterkas-pos-inventory",
+    title: "SinterKAS — Retail POS & Inventory",
+    subtitle: {
+      en: "Flutter Point-of-Sale, Barcode & Financial Suite · 9:16",
+      id: "Aplikasi Kasir POS, Gudang & Laporan Keuangan Flutter · 9:16",
+    },
+    category: "web-app",
+    categoryLabel: { en: "Mobile Application", id: "Aplikasi Mobile" },
+    videoTrack: "webapp",
+    trackLabel: { en: "Web & Mobile Apps", id: "Aplikasi Web & Mobile" },
+    year: "2025",
+    duration: "00:42",
+    aspectRatio: "9:16",
+    orientation: "9:16",
+    productionMethod: { en: "Flutter + Supabase", id: "Flutter + Supabase" },
+    featuredInCinema: false,
+    accentHex: "#0ea5e9",
+    localVideo: "/videos/demos/04-sinterkas.mp4",
+    thumbnail: "/videos/demos/04-sinterkas.jpg",
+    synopsis: {
+      en: "Retail POS and inventory management app (SinergiKas) built in Flutter & Supabase with 6-digit PIN security, executive balance dashboard, barcode-ready cashier screen with live cart tally, operational expense tracking, warehouse stock accuracy & low-stock alerts, and Profit & Loss reporting.",
+      id: "Aplikasi kasir POS dan manajemen gudang (SinergiKas) berbasis Flutter & Supabase dengan keamanan PIN 6 digit, dashboard saldo & tren pendapatan, kasir barcode dengan keranjang belanja real-time, pencatatan pengeluaran operasional, peringatan stok menipis, dan laporan laba rugi.",
+    },
+    breakdown: {
+      toolsAndPipeline:
+        "Flutter · Dart · Supabase PostgreSQL · EAN-13 Barcode POS · Financial Reporting",
+      consistencyApproach: {
+        en: "Real-time synchronization between cashier sales cart, warehouse inventory counts, expense ledgers, and dashboard balance totals.",
+        id: "Sinkronisasi data antara transaksi kasir, stok gudang, catatan pengeluaran operasional, dan ringkasan saldo dashboard.",
+      },
+      visualQA: {
+        en: "Verified across Owner Login, 6-Digit PIN Gate, Balance Dashboard, POS Cart Checkout, Expenses, Warehouse Stock Alerts, and Reports.",
+        id: "Terverifikasi pada alur Login Owner, PIN 6 Digit, Dashboard Keuangan, Keranjang Kasir POS, Pengeluaran, Gudang, dan Laporan.",
+      },
+      deliverable:
+        "Flutter POS & Inventory App + Portrait Walkthrough Demo (9:16)",
+    },
+    appCaseStudy: {
+      buildCode: "BUILD 05",
+      role: { en: "Mobile App Developer", id: "Mobile App Developer" },
+      domain: { en: "Retail POS", id: "POS & Gudang" },
+      stackTag: "Flutter · Supabase",
+      techStack: [
+        "Flutter",
+        "Dart",
+        "Supabase",
+        "EAN-13 Barcode",
+        "PIN Security",
+        "Finance Reports",
+      ],
+      coreModules: [
+        { en: "Owner Auth & 6-Digit PIN Gate", id: "Login Owner & Keamanan PIN 6 Digit" },
+        { en: "Live Balance & Cashflow Dashboard", id: "Dashboard Saldo & Arus Kas" },
+        { en: "Barcode POS & Live Cart Tally", id: "Kasir Barcode & Keranjang Real-Time" },
+        { en: "Operational Expense Ledger", id: "Pencatatan Pengeluaran Operasional" },
+        { en: "Warehouse Stock & Low Alerts", id: "Akurasi Gudang & Peringatan Stok" },
+        { en: "Sales, Expense & P&L Reports", id: "Laporan Penjualan & Laba Rugi" },
+      ],
+      architecture: {
+        en: "Relational Supabase transaction schema linking POS line items, inventory stock mutations, categorized expenses, and real-time P&L summaries.",
+        id: "Skema transaksi relasional Supabase yang menghubungkan item kasir, mutasi stok gudang, kategori pengeluaran, dan ringkasan laba rugi.",
+      },
+      platformScope: {
+        en: "Cross-Platform Flutter POS App · SME Retail & Inventory Management",
+        id: "Aplikasi Kasir Flutter Lintas Platform · Manajemen Retail & Inventori UMKM",
+      },
+      footerBadge: { en: "FLUTTER MOBILE APP", id: "APLIKASI MOBILE FLUTTER" },
+    },
+  },
+  {
+    id: "laundryapp-outlet-pos",
+    discNumber: "DISC 25",
+    slug: "laundryapp-outlet-pos",
+    title: "LaundryAPP — Outlet POS & Operations",
+    subtitle: {
+      en: "Laundry Business Cashier, Queue & Finance App · 9:16",
+      id: "Aplikasi Kasir & Manajemen Operasional Laundry · 9:16",
+    },
+    category: "web-app",
+    categoryLabel: { en: "Mobile Application", id: "Aplikasi Mobile" },
+    videoTrack: "webapp",
+    trackLabel: { en: "Web & Mobile Apps", id: "Aplikasi Web & Mobile" },
+    year: "2025",
+    duration: "00:37",
+    aspectRatio: "9:16",
+    orientation: "9:16",
+    productionMethod: { en: "Flutter + Supabase", id: "Flutter + Supabase" },
+    featuredInCinema: false,
+    accentHex: "#38bdf8",
+    localVideo: "/videos/demos/05-laundryapp.mp4",
+    thumbnail: "/videos/demos/05-laundryapp.jpg",
+    synopsis: {
+      en: "Mobile operations suite for laundry outlet owners built with Flutter & Supabase. Tracks daily revenue and expenses, live order pipeline stages (Cuci, Setrika, Siap Ambil), detailed order tickets, categorized POS service selection, financial summaries, and outlet management settings.",
+      id: "Aplikasi operasional mobile untuk pemilik usaha laundry berbasis Flutter & Supabase. Memantau omzet dan pengeluaran harian, status antrean cucian (Cuci, Setrika, Siap Ambil), detail nota pesanan, kasir layanan per kategori, laporan keuangan, serta pengaturan kelola toko.",
+    },
+    breakdown: {
+      toolsAndPipeline:
+        "Flutter · Dart · Supabase Auth & Database · Laundry Order Workflow & POS",
+      consistencyApproach: {
+        en: "Unified status pipeline linking POS order creation, active laundry queue tracking, and daily revenue/expense reporting.",
+        id: "Alur status terpadu yang menghubungkan input transaksi kasir, antrean cucian aktif, dan rekap omzet/pengeluaran harian.",
+      },
+      visualQA: {
+        en: "Verified walkthrough covering Owner Login, Daily Revenue Home, Active Order List & Detail, Service POS Grid, Finance Reports, and Store Management.",
+        id: "Terverifikasi dari Login Owner, Beranda Omzet Harian, Daftar & Detail Order, Kasir Layanan, Laporan Keuangan, hingga Kelola Toko.",
+      },
+      deliverable:
+        "Flutter Laundry POS & Operations App + Portrait Demo Video (9:16)",
+    },
+    appCaseStudy: {
+      buildCode: "BUILD 06",
+      role: { en: "Mobile App Developer", id: "Mobile App Developer" },
+      domain: { en: "Laundry Ops", id: "Operasional Laundry" },
+      stackTag: "Flutter · Supabase",
+      techStack: [
+        "Flutter",
+        "Dart",
+        "Supabase",
+        "Order Pipeline",
+        "Service POS",
+        "Outlet Finance",
+      ],
+      coreModules: [
+        { en: "Daily Revenue & Expense Home", id: "Beranda Omzet & Pengeluaran Harian" },
+        { en: "Order Stages (Cuci · Setrika · Siap)", id: "Status Antrean (Cuci · Setrika · Siap)" },
+        { en: "Order Ticket & Item Details", id: "Detail Nota & Item Pesanan" },
+        { en: "Categorized Service POS Grid", id: "Kasir Grid Layanan per Kategori" },
+        { en: "Financial Summary Reports", id: "Rekap Laporan Keuangan Outlet" },
+        { en: "Outlet & Service Settings", id: "Pengaturan Kelola Toko & Layanan" },
+      ],
+      architecture: {
+        en: "Flutter mobile client with Supabase order-status workflow connecting cashier input, active wash/iron/ready queues, and daily revenue aggregation.",
+        id: "Aplikasi Flutter dengan alur status pesanan Supabase yang menghubungkan input kasir, antrean cuci/setrika/siap, dan agregasi omzet harian.",
+      },
+      platformScope: {
+        en: "Cross-Platform Flutter App · Service-Business POS & Queue Operations",
+        id: "Aplikasi Flutter Lintas Platform · POS & Operasional Antrean Jasa Laundry",
+      },
+      footerBadge: { en: "FLUTTER MOBILE APP", id: "APLIKASI MOBILE FLUTTER" },
+    },
+  },
+  {
+    id: "resepkuh-recipe-planner",
+    discNumber: "DISC 26",
+    slug: "resepkuh-recipe-planner",
+    title: "RESEPKUH — Recipe & Meal Planner",
+    subtitle: {
+      en: "Indonesian Recipe Discovery, Fridge Filter & Gamification · 9:16",
+      id: "Aplikasi Resep Nusantara, Filter Bahan & Meal Planner · 9:16",
+    },
+    category: "web-app",
+    categoryLabel: { en: "Mobile Application", id: "Aplikasi Mobile" },
+    videoTrack: "webapp",
+    trackLabel: { en: "Web & Mobile Apps", id: "Aplikasi Web & Mobile" },
+    year: "2025",
+    duration: "01:02",
+    aspectRatio: "9:16",
+    orientation: "9:16",
+    productionMethod: { en: "Flutter + GoRouter", id: "Flutter + GoRouter" },
+    featuredInCinema: false,
+    accentHex: "#f97316",
+    localVideo: "/videos/demos/06-resepkuh.mp4",
+    thumbnail: "/videos/demos/06-resepkuh.jpg",
+    synopsis: {
+      en: "Indonesian culinary discovery and meal-planning Flutter app featuring masonry recipe feeds, nutritional breakdown (calories, protein, carbs, fat), portion scaler, step timers, reviews & cooksnaps, Fridge Ingredient search filter, aisle-grouped shopping checklist, gamification badges, and weekly meal planner.",
+      id: "Aplikasi kuliner Nusantara & perencana makan berbasis Flutter dengan grid resep masonry, kalkulasi gizi (kalori, protein, karbo, lemak), pengatur porsi, timer langkah masak, ulasan & cooksnap, pencarian berbasis bahan di kulkas, daftar belanja per kategori, badge pencapaian, dan jadwal meal planner mingguan.",
+    },
+    breakdown: {
+      toolsAndPipeline:
+        "Flutter · Provider · GoRouter · Supabase PostgreSQL · Staggered Grid & Gamification",
+      consistencyApproach: {
+        en: "Relational recipe model linking ingredients, cooking steps, shopping list auto-aisle grouping, meal plans, and user achievement badges.",
+        id: "Model relasional resep yang mengintegrasikan bahan, langkah masak, pengelompokan daftar belanja otomatis, jadwal makan, dan lencana pencapaian.",
+      },
+      visualQA: {
+        en: "Verified end-to-end across Onboarding, Auth, Home Masonry Feed, Recipe Detail (Ingredients/Steps/Reviews/Cooksnaps), Fridge Search, Shopping List, Badges, and Meal Planner.",
+        id: "Terverifikasi penuh dari Onboarding, Login, Beranda Resep, Detail Resep (Bahan/Instruksi/Ulasan/Cooksnap), Filter Kulkas, Daftar Belanja, Badge, hingga Rencana Masak.",
+      },
+      deliverable:
+        "Flutter Mobile & Web App + SQL Schema & Seeds + Portrait Demo Video (9:16)",
+    },
+    appCaseStudy: {
+      buildCode: "BUILD 07",
+      role: { en: "Mobile App Developer", id: "Mobile App Developer" },
+      domain: { en: "Culinary", id: "Kuliner" },
+      stackTag: "Flutter · GoRouter",
+      techStack: [
+        "Flutter",
+        "Provider",
+        "GoRouter",
+        "Supabase",
+        "Masonry Grid",
+        "Gamification",
+      ],
+      coreModules: [
+        { en: "Masonry Recipe Discovery Feed", id: "Beranda Masonry Resep Nusantara" },
+        { en: "Nutrition & Portion Scaler", id: "Info Nutrisi & Pengatur Porsi" },
+        { en: "Step Timers, Reviews & Cooksnaps", id: "Timer Langkah, Ulasan & Cooksnap" },
+        { en: "Fridge Ingredient Search Filter", id: "Filter Pencarian Bahan di Kulkas" },
+        { en: "Auto-Aisle Shopping Checklist", id: "Daftar Belanja per Lorong Bahan" },
+        { en: "Achievement Badges & Meal Planner", id: "Badge Pencapaian & Rencana Masak" },
+      ],
+      architecture: {
+        en: "Provider + GoRouter Flutter architecture over a 13-table Supabase SQL schema connecting recipes, ingredients, steps, reviews, cooksnaps, shopping aisles, badges, and meal plans.",
+        id: "Arsitektur Flutter (Provider + GoRouter) di atas skema 13 tabel SQL Supabase yang menghubungkan resep, bahan, langkah, ulasan, cooksnap, daftar belanja, badge, dan jadwal makan.",
+      },
+      platformScope: {
+        en: "Cross-Platform Flutter App (Android & Web) · Complete SQL Schema & Seeds",
+        id: "Aplikasi Flutter Lintas Platform (Android & Web) · Skema & Seed SQL Lengkap",
+      },
+      footerBadge: { en: "FLUTTER MOBILE APP", id: "APLIKASI MOBILE FLUTTER" },
     },
   },
 ];

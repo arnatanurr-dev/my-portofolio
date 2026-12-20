@@ -71,17 +71,17 @@ export default function HomePage() {
           <div className="lg:col-span-5">
             <div className="font-mono text-[10.5px] tracking-[0.14em] uppercase text-[#c8a46b]">
               {t(
-                "DUAL PRODUCTION TRACKS · SERVICES",
-                "DUA JALUR PRODUKSI · LAYANAN"
+                "FOUR PRODUCTION TRACKS · SERVICES",
+                "EMPAT JALUR PRODUKSI · LAYANAN"
               )}
             </div>
             <h2 className="mt-3 font-serif text-4xl leading-[1.06] text-[#f4f2ed] sm:text-5xl">
-              {t("Production Services", "Layanan Produksi")}
+              {t("Production Services", "Layanan Produksi & Aplikasi")}
             </h2>
             <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#9a9892]">
               {t(
-                "I handle three production tracks: AI Video Generation for realistic commercials and short films, Code-Driven Video for crisp motion graphics and explainers, and AI Automation for daily multi-brand publishing. Every project ships with the final video and an organized production folder.",
-                "Saya menangani tiga jalur produksi: AI Video Generation untuk iklan realistis dan film pendek, Code-Driven Video untuk motion graphic dan explainer tajam, serta AI Automation untuk produksi video harian otomatis. Setiap proyek diserahkan lengkap dengan video final dan folder aset produksi."
+                "I handle four tracks: AI Video Generation for realistic commercials and short films, Code-Driven Video for crisp motion graphics and explainers, AI Automation for daily multi-brand publishing, and Web & Mobile App Development with Next.js, React, Flutter, and Supabase.",
+                "Saya menangani empat jalur layanan: AI Video Generation untuk iklan realistis dan film pendek, Code-Driven Video untuk motion graphic dan explainer tajam, AI Automation untuk produksi video harian otomatis, serta Pengembangan Aplikasi Web & Mobile dengan Next.js, React, Flutter, dan Supabase."
               )}
             </p>
             <div className="mt-8 flex flex-col gap-3">
@@ -117,6 +117,18 @@ export default function HomePage() {
                   {t(
                     "Browse AI Automation Documentation",
                     "Lihat Dokumentasi Otomatisasi AI"
+                  )}
+                </span>
+                <ArrowRight size={14} />
+              </Link>
+              <Link
+                href="/work?track=webapp"
+                className="inline-flex w-fit items-center gap-2 font-mono text-[11px] tracking-[0.1em] uppercase text-[#d1c5b5] transition-colors hover:text-[#c8a46b]"
+              >
+                <span>
+                  {t(
+                    "Browse Web & Mobile App Demos",
+                    "Lihat Demo Aplikasi Web & Mobile"
                   )}
                 </span>
                 <ArrowRight size={14} />
@@ -263,6 +275,23 @@ export default function HomePage() {
                   {t("On Request", "Sesuai Paket")}
                 </td>
               </tr>
+              <tr>
+                <th scope="row" className="px-5 py-3.5 font-medium text-[#f4f2ed]">
+                  {t("Web & Mobile Apps", "Aplikasi Web & Mobile")}
+                </th>
+                <td className="px-5 py-3.5 text-[#9a9892]">
+                  {t(
+                    "Full-stack Next.js/React admin dashboards, 3-portal HRIS, and Flutter + Supabase mobile apps (6 projects)",
+                    "Dashboard admin Next.js/React, HRIS 3 portal, dan aplikasi mobile Flutter + Supabase (6 proyek)"
+                  )}
+                </td>
+                <td className="px-5 py-3.5 font-mono text-[11.5px]">
+                  {t("Custom Milestone", "Milestone Kustom")}
+                </td>
+                <td className="px-5 py-3.5 font-mono text-[11.5px] text-[#c8a46b]">
+                  {t("Custom Quote", "Harga Kustom")}
+                </td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -367,8 +396,8 @@ export default function HomePage() {
           ))}
         </div>
 
-        {/* Full-Width Dual-Track Commercial & Automated Systems Bottom Band */}
-        <div className="mt-6 grid grid-cols-1 divide-y divide-white/[0.08] border border-white/[0.08] bg-[#141418] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+        {/* Full-Width Custom Systems Bottom Band: Video Gen, Automation, and Web & Mobile Apps */}
+        <div className="mt-6 grid grid-cols-1 divide-y divide-white/[0.08] border border-white/[0.08] bg-[#141418] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           {/* Track A Custom */}
           <div className="flex flex-col justify-between gap-6 p-7 sm:p-8">
             <div>
@@ -442,15 +471,52 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
+
+          {/* Track D Custom: Web & Mobile App Development */}
+          <div className="flex flex-col justify-between gap-6 p-7 sm:p-8">
+            <div>
+              <div className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#c8a46b]">
+                04C ·{" "}
+                {t(
+                  "WEB & MOBILE APP DEVELOPMENT",
+                  "PENGEMBANGAN APLIKASI WEB & MOBILE"
+                )}
+              </div>
+              <h3 className="mt-2.5 font-serif text-3xl text-[#f4f2ed]">
+                {t(
+                  "Custom Web Dashboards, HRIS & Flutter Mobile Apps",
+                  "Dashboard Web Kustom, HRIS & Aplikasi Mobile Flutter"
+                )}
+              </h3>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-[#9a9892]">
+                {t(
+                  "End-to-end web and mobile application builds (Next.js, React, TypeScript, Flutter, Supabase) for admin panels, POS & inventory suites, role-based portals, and consumer apps — delivered with clean source code and SQL schema.",
+                  "Pembuatan aplikasi web dan mobile menyeluruh (Next.js, React, TypeScript, Flutter, Supabase) untuk panel admin, sistem kasir POS & gudang, portal multi-peran, hingga aplikasi konsumen — diserahkan bersama source code rapi dan skema database."
+                )}
+              </p>
+            </div>
+            <div className="flex flex-col items-start justify-between gap-3 border-t border-white/[0.08] pt-5 sm:flex-row sm:items-center sm:gap-4">
+              <span className="font-mono text-[10.5px] tracking-[0.1em] uppercase text-[#d1c5b5]">
+                {t("CUSTOM MILESTONE · SOURCE + DB", "MILESTONE KUSTOM · SOURCE + DB")}
+              </span>
+              <Link
+                href="/contact?package=webapp-custom"
+                className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded border border-[#c8a46b]/55 px-4 py-2 font-mono text-[11px] tracking-[0.08em] uppercase text-[#c8a46b] transition-colors hover:bg-[#c8a46b] hover:text-[#0b0b0e] sm:w-auto"
+              >
+                <span>{t("Request Web / App Brief", "Brief Web / App")}</span>
+                <ArrowRight size={13} />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 5. HOW WE WORK — 4-STEP PRODUCTION PROCESS (1–7 DAY ALIGNMENT) */}
+      {/* 5. HOW WE WORK — 4-STEP UNIVERSAL PROJECT WORKFLOW */}
       <section className="mx-auto max-w-[1440px] border-b border-white/[0.08] px-5 py-20 sm:px-8 lg:py-24">
         <div className="flex flex-col items-start justify-between gap-4 pb-10 md:flex-row md:items-end">
           <div>
             <div className="font-mono text-[10.5px] tracking-[0.14em] uppercase text-[#c8a46b]">
-              {t("PRODUCTION WORKFLOW", "ALUR PRODUKSI")}
+              {t("PROJECT WORKFLOW", "ALUR KERJA PROYEK")}
             </div>
             <h2 className="mt-2 font-serif text-4xl text-[#f4f2ed] sm:text-5xl">
               {t("How We Work", "Cara Kerja Kami")}
@@ -458,8 +524,8 @@ export default function HomePage() {
           </div>
           <p className="text-[14px] text-[#9a9892]">
             {t(
-              "1–2 days for Starter · 3 days for Creator · 5–7 days for Business & Commercial.",
-              "1–2 hari untuk Starter · 3 hari untuk Creator · 5–7 hari untuk Business & Komersial."
+              "1–7 days for video & photo · Milestone-based delivery for automation & web/mobile apps.",
+              "1–7 hari untuk video & foto · Berbasis milestone untuk otomatisasi & aplikasi web/mobile."
             )}
           </p>
         </div>

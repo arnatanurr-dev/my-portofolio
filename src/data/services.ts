@@ -121,6 +121,26 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       id: "Nama brand klien dan skrip internal pada video demo disensor sesuai NDA. Penjelasan sistem lebih detail tersedia secara privat saat diminta.",
     },
   },
+  {
+    number: "04",
+    trackBadge: {
+      en: "TRACK D · WEB & MOBILE APPS",
+      id: "JALUR D · APLIKASI WEB & MOBILE",
+    },
+    title: {
+      en: "Custom Web Dashboards & Cross-Platform Mobile Apps",
+      id: "Aplikasi Web Full-Stack & Mobile Lintas Platform",
+    },
+    description: {
+      en: "Full-stack web applications (Next.js, React, TypeScript), admin dashboards, multi-portal business systems, and cross-platform Flutter mobile apps backed by Supabase / PostgreSQL — engineered from database schema and role-based auth through tested builds.",
+      id: "Pengembangan aplikasi web full-stack (Next.js, React, TypeScript), dashboard admin, sistem bisnis multi-portal, serta aplikasi mobile lintas platform Flutter berbasis Supabase / PostgreSQL — mulai dari rancangan skema database, autentikasi berbasis peran, hingga build siap uji.",
+    },
+    deliverables: [
+      "Next.js / React Web App or Flutter Android Build (APK)",
+      "Supabase / PostgreSQL Schema & Role-Based Auth",
+      "Clean Source Code & Technical Documentation",
+    ],
+  },
 ];
 
 export interface ProductionPackage {
@@ -236,40 +256,49 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: "01",
     duration: { en: "24h", id: "24 Jam" },
-    title: { en: "Brief & Track Choice", id: "Brief & Pilih Jalur" },
+    title: {
+      en: "Discovery & Track Alignment",
+      id: "Brief & Penentuan Jalur",
+    },
     description: {
-      en: "We review your goal, lock the script, and decide whether AI Video Generation or Code-Driven Video fits the visual style best.",
-      id: "Kita bahas tujuan video Anda, mengunci naskah, lalu memilih apakah jalur AI Video Generation atau Code-Driven Video yang paling cocok.",
+      en: "We align on your goals, scope, and timeline — choosing the right track across AI Video Generation, Code-Driven Motion, AI Automation, or Web & Mobile App Development.",
+      id: "Kita selaraskan tujuan, cakupan fitur, dan target waktu — lalu memilih jalur yang paling tepat antara AI Video Generation, Motion Kode, Otomatisasi AI, atau Aplikasi Web & Mobile.",
     },
   },
   {
     number: "02",
-    duration: { en: "Day 1-2", id: "Hari 1-2" },
-    title: { en: "Storyboard or Template Lock", id: "Kunci Storyboard atau Template" },
+    duration: { en: "Blueprint", id: "Perancangan" },
+    title: {
+      en: "Concept, Architecture & Preview",
+      id: "Konsep, Arsitektur & Preview",
+    },
     description: {
-      en: "I prepare reference keyframes and character locks for generative shots, or build the layout and typography template for code-driven videos.",
-      id: "Saya siapkan keyframe referensi dan kunci karakter untuk video generatif, atau menyusun layout brand dan template animasi untuk video berbasis kode.",
+      en: "I lock the blueprint before full execution: storyboards and visual references for video or photo, and UI flows, database schema, or pipeline architecture for web, mobile, and automation.",
+      id: "Saya kunci cetak biru sebelum eksekusi penuh: storyboard dan referensi visual untuk video/foto, serta alur UI, skema database, atau arsitektur sistem untuk aplikasi web, mobile, dan otomatisasi.",
     },
   },
   {
     number: "03",
-    duration: { en: "Day 2-5", id: "Hari 2-5" },
+    duration: { en: "Execution", id: "Eksekusi" },
     title: {
-      en: "Production & Visual Check",
-      id: "Produksi & Cek Visual",
+      en: "Build, Production & QA",
+      id: "Produksi, Pengembangan & QA",
     },
     description: {
-      en: "Scenes are generated or rendered from code, checked frame by frame for visual defects, then synced with voiceover, SFX, and subtitles.",
-      id: "Adegan diproduksi atau dirender dari kode, diperiksa per frame untuk membuang cacat visual, lalu disinkronkan dengan voiceover, SFX, dan subtitle.",
+      en: "Core production or development runs with structured quality checks — frame-by-frame visual QA and audio sync for media, or end-to-end feature testing for apps and automated pipelines.",
+      id: "Produksi visual atau pengembangan aplikasi dijalankan dengan pemeriksaan kualitas terstruktur — audit visual per frame dan sinkronisasi audio untuk media, atau pengujian fitur menyeluruh untuk aplikasi dan sistem otomatis.",
     },
   },
   {
     number: "04",
-    duration: { en: "Day 2-7", id: "Hari 2-7" },
-    title: { en: "Revisions & Delivery", id: "Revisi & Serah Terima" },
+    duration: { en: "Handoff", id: "Serah Terima" },
+    title: {
+      en: "Revisions & Clean Handoff",
+      id: "Revisi & Serah Terima Rapi",
+    },
     description: {
-      en: "Turnaround is 1-2 days for Starter, 3 days for Creator, and 5-7 days for Business. You receive the final video plus an organized Google Drive folder containing the storyboard, scene breakdown, audio VO/SFX, and source code when applicable.",
-      id: "Pengerjaan 1-2 hari untuk Starter, 3 hari untuk Creator, dan 5-7 hari untuk Business. Anda menerima video final beserta folder Google Drive rapi berisi storyboard, scene breakdown, audio VO/SFX, serta susunan kode bila menggunakan jalur kode.",
+      en: "After review and agreed revision rounds, you receive the final deliverable neatly organized: video masters with production asset folders, or clean source code, database schema, and technical documentation.",
+      id: "Setelah tahap peninjauan dan revisi, hasil akhir diserahkan secara terstruktur: master video lengkap beserta folder aset produksi, atau source code rapi, skema database, dan dokumentasi teknis.",
     },
   },
 ];
@@ -334,6 +363,17 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer: {
       en: "Confidentiality is standard. Client names, internal prompts, and private automation systems can be blurred or kept out of public portfolios, and private case studies are only shared with permission.",
       id: "Kerahasiaan proyek klien selalu dijaga. Nama brand, detail internal, maupun sistem otomatisasi privat bisa disensor atau tidak dipublikasikan sama sekali di portofolio publik.",
+    },
+  },
+  {
+    number: "06",
+    question: {
+      en: "Do you also build custom web and mobile applications?",
+      id: "Apakah juga menerima jasa pembuatan aplikasi web dan mobile?",
+    },
+    answer: {
+      en: "Yes. Beyond video and AI production, I build full-stack web apps (Next.js, React, TypeScript) and cross-platform mobile apps (Flutter + Supabase/PostgreSQL) such as admin dashboards, POS & inventory systems, HRIS portals, and consumer apps, scoped and priced by milestone.",
+      id: "Ya. Selain produksi video dan AI, saya juga mengerjakan pembuatan aplikasi web full-stack (Next.js, React, TypeScript) serta aplikasi mobile Flutter + Supabase/PostgreSQL seperti dashboard admin, kasir POS & gudang, portal HRIS, dan aplikasi konsumen dengan sistem milestone sesuai cakupan fitur.",
     },
   },
 ];

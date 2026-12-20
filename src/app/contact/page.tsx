@@ -40,6 +40,11 @@ const PROJECT_TYPES = [
     en: "AI Commercial Photography",
     idText: "Fotografi Komersial AI",
   },
+  {
+    id: "web-app",
+    en: "Web & Mobile App Development — Next.js / React / Flutter",
+    idText: "Pembuatan Aplikasi Web & Mobile — Next.js / React / Flutter",
+  },
 ];
 
 const BUDGET_RANGES = [
@@ -67,6 +72,11 @@ const BUDGET_RANGES = [
     id: "automation-custom",
     en: "Automated Video System (Custom Architecture)",
     idText: "Sistem Video Otomatis (Arsitektur Kustom)",
+  },
+  {
+    id: "webapp-custom",
+    en: "Web / Mobile App Development (Custom Milestone)",
+    idText: "Pembuatan Web / Mobile App (Milestone Kustom)",
   },
   {
     id: "discuss",
@@ -102,6 +112,13 @@ const FORMAT_OPTIONS = [
     label: {
       en: "Still Photography / Automated Pipeline",
       id: "Foto Studio / Pipeline Otomatis",
+    },
+  },
+  {
+    value: "Web App / Mobile App (Next.js · React · Flutter)",
+    label: {
+      en: "Web App / Mobile App (Next.js · React · Flutter)",
+      id: "Aplikasi Web / Mobile (Next.js · React · Flutter)",
     },
   },
 ];
@@ -167,6 +184,11 @@ function ContactBuilderContent() {
         setBudgetRange(BUDGET_RANGES[4].en);
         setFormat(FORMAT_OPTIONS[3].value);
         setTimeline("Custom Milestone");
+      } else if (pkg === "webapp-custom") {
+        setProjectType(PROJECT_TYPES[5].en);
+        setBudgetRange(BUDGET_RANGES[5].en);
+        setFormat(FORMAT_OPTIONS[4].value);
+        setTimeline("Custom Milestone");
       }
     },
     []
@@ -175,8 +197,8 @@ function ContactBuilderContent() {
   const buildFormattedMessage = () => {
     const header =
       locale === "en"
-        ? `Hello Arnata, I'd like to discuss a new video / AI production project:`
-        : `Halo Arnata, saya ingin berdiskusi mengenai proyek produksi video / AI baru:`;
+        ? `Hello Arnata, I'd like to discuss a new video, AI, or web/app project:`
+        : `Halo Arnata, saya ingin berdiskusi mengenai proyek video, AI, atau aplikasi web/mobile baru:`;
 
     return [
       header,
@@ -241,20 +263,20 @@ function ContactBuilderContent() {
 
           <h1 className="mt-6 font-serif text-4xl leading-[1.06] text-[#f4f2ed] sm:text-6xl">
             {t(
-              "Start Your Video or AI Project",
-              "Mulai Proyek Video atau AI Anda"
+              "Start Your Video, AI, or Web/App Project",
+              "Mulai Proyek Video, AI, atau Web/App Anda"
             )}
           </h1>
 
-          {/* Free Storyboard Offer Callout */}
+          {/* Free Storyboard / Track Consultation Callout */}
           <div className="mt-6 rounded border border-[#c8a46b]/35 bg-[#141418] p-5">
             <div className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#c8a46b]">
-              {t("UNSURE WHICH TRACK FITS?", "BINGUNG PILIH VIDEO AI ATAU VIDEO KODE?")}
+              {t("UNSURE WHICH TRACK FITS?", "BINGUNG PILIH JALUR YANG COCOK?")}
             </div>
             <p className="mt-2 text-[14px] leading-relaxed text-[#d1c5b5]">
               {t(
-                "Share your goal and reference style. I will recommend whether AI Video Generation or Code-Driven Video fits your project, and provide a free 3-scene storyboard preview for commercial briefs.",
-                "Ceritakan tujuan dan referensi visual Anda. Saya bantu sarankan apakah jalur AI Video Generation atau Code-Driven Video yang paling pas, ditambah preview storyboard 3-scene gratis untuk brief komersial."
+                "Share your goal, visual style, or app feature list. I will recommend the best track across AI Video Generation, Code-Driven Video, AI Automation, or Web & Mobile App Development — including a free 3-scene storyboard preview for commercial video briefs.",
+                "Ceritakan tujuan, referensi visual, atau daftar fitur aplikasi Anda. Saya bantu rekomendasikan jalur terbaik dari AI Video Generation, Code-Driven Video, Otomatisasi AI, atau Pembuatan Web & Mobile App — plus preview storyboard 3-scene gratis untuk brief video komersial."
               )}
             </p>
           </div>
@@ -377,7 +399,14 @@ function ContactBuilderContent() {
                       key={type.id}
                       type="button"
                       aria-pressed={active}
-                      onClick={() => setProjectType(type.en)}
+                      onClick={() => {
+                      setProjectType(type.en);
+                      if (type.id === "web-app") {
+                        setFormat(FORMAT_OPTIONS[4].value);
+                        setBudgetRange(BUDGET_RANGES[5].en);
+                        setTimeline("Custom Milestone");
+                      }
+                    }}
                       className={`cursor-pointer rounded border px-3.5 py-2 text-left font-mono text-[11px] tracking-[0.03em] transition-colors ${
                         active
                           ? "border-[#c8a46b] bg-[#c8a46b] font-semibold text-[#0b0b0e]"
@@ -472,7 +501,7 @@ function ContactBuilderContent() {
                     htmlFor="brief-format"
                     className="block text-[12px] text-[#9a9892]"
                   >
-                    {t("Format", "Format Video")}
+                    {t("Format / Platform", "Format / Platform")}
                   </label>
                   <select
                     id="brief-format"
@@ -521,8 +550,8 @@ function ContactBuilderContent() {
                 value={brief}
                 onChange={(e) => setBrief(e.target.value)}
                 placeholder={t(
-                  "Describe your concept, visual style, reference links, or automation requirements...",
-                  "Jelaskan konsep, gaya visual, tautan referensi, atau kebutuhan otomatisasi Anda..."
+                  "Describe your concept, visual style, reference links, automation flow, or web/mobile app features...",
+                  "Jelaskan konsep, gaya visual, tautan referensi, alur otomatisasi, atau daftar fitur aplikasi web/mobile Anda..."
                 )}
                 className="mt-2 w-full rounded border border-white/[0.1] bg-[#0b0b0e] px-3.5 py-2.5 text-[14px] text-[#f4f2ed] placeholder:text-[#9a9892]/50 focus:border-[#c8a46b] focus:outline-none"
               />

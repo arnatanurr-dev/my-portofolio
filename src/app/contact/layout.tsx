@@ -5,9 +5,9 @@ const SITE_URL =
   "https://arnata.web.id";
 
 export const metadata: Metadata = {
-  title: "Kontak & Pesan Jasa Video AI",
+  title: "Kontak & Pesan Jasa Video AI, Otomatisasi & Web/Mobile App",
   description:
-    "Pesan jasa video AI, iklan produk, motion graphic berbasis kode, atau otomatisasi video mulai Rp 100rb. Kirim brief langsung via WhatsApp/Email.",
+    "Pesan jasa video AI, iklan produk, motion graphic berbasis kode, otomatisasi video, atau pembuatan aplikasi Web & Mobile (Next.js, React, Flutter). Kirim brief langsung via WhatsApp/Email.",
   alternates: {
     canonical: "/contact",
   },

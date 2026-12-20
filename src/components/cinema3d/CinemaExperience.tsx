@@ -11,7 +11,6 @@ import {
   Pause,
   Play,
   RotateCcw,
-  Sparkles,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -90,41 +89,12 @@ export function CinemaExperience() {
     timersRef.current = [];
   };
 
-  // Universal device detection & saved 3D/Lite preference (graceful fallback on non-WebGL, reduced-motion, Save-Data, or low-RAM devices)
+  // Automatic WebGL capability check (silent fallback only if device has no WebGL support)
   useEffect(() => {
     const hasWebGL = detectWebGLSupport();
     setWebglSupported(hasWebGL);
     if (!hasWebGL) {
-      setLiteMode(true);
-      return;
-    }
-
-    try {
-      const saved = window.localStorage.getItem("arnata-cinema-lite");
-      if (saved === "1") {
-        setLiteMode(true);
-        return;
-      }
-      if (saved === "0") {
-        setLiteMode(false);
-        return;
-      }
-    } catch {
-      // ignore storage errors
-    }
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    const nav = navigator as Navigator & {
-      deviceMemory?: number;
-      connection?: { saveData?: boolean };
-    };
-    const saveData = Boolean(nav.connection?.saveData);
-    const veryLowMemory =
-      typeof nav.deviceMemory === "number" && nav.deviceMemory <= 2;
-
-    if (prefersReducedMotion || saveData || veryLowMemory) {
+      liteModeRef.current = true;
       setLiteMode(true);
     }
   }, []);
@@ -153,31 +123,13 @@ export function CinemaExperience() {
   }, []);
 
   const handleWebGLFallback = useCallback(() => {
-    // Ignore intentional WebGL context disposal triggered when user manually switches to Lite Mode
-    if (liteModeRef.current) return;
     setWebglSupported(false);
+    liteModeRef.current = true;
     setLiteMode(true);
     if (videoRef.current) {
       videoRef.current.pause();
     }
   }, []);
-
-  const toggleLiteMode = () => {
-    if (!webglSupported) return;
-    setLiteMode((prev) => {
-      const next = !prev;
-      liteModeRef.current = next;
-      try {
-        window.localStorage.setItem("arnata-cinema-lite", next ? "1" : "0");
-      } catch {
-        // ignore
-      }
-      if (next && videoRef.current) {
-        videoRef.current.pause();
-      }
-      return next;
-    });
-  };
 
   // Initialize hidden managed HTMLVideoElement for THREE.VideoTexture (preload="none" until a disc is loaded)
   useEffect(() => {
@@ -518,42 +470,16 @@ export function CinemaExperience() {
               {PROFILE.name}
             </h1>
             <p className="mt-1.5 hidden max-w-sm text-[13px] leading-relaxed text-[#9a9892] md:block">
-              {liteMode
-                ? t(
-                    "Lite Mode active for smooth playback on any device. Switch back to 3D Cinema anytime.",
-                    "Mode Ringan aktif untuk pemutaran mulus di segala perangkat. Kembali ke 3D Bioskop kapan saja."
-                  )
-                : t(
-                    "Click any 3D DVD disc on the booth racks to load the optical projector and fly into the screening room.",
-                    "Klik piringan DVD 3D di rak kiri/kanan proyektor untuk memuat film dan terbang masuk ke kursi VIP bioskop."
-                  )}
+              {t(
+                "Click any 3D DVD disc on the booth racks to load the optical projector and fly into the screening room.",
+                "Klik piringan DVD 3D di rak kiri/kanan proyektor untuk memuat film dan terbang masuk ke kursi VIP bioskop."
+              )}
             </p>
           </div>
 
-          {/* Right Telemetry + 3D / Lite Mode Switch */}
+          {/* Right Telemetry */}
           <div className="pointer-events-auto flex flex-col items-start gap-2 md:items-end">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 md:justify-end">
-              <button
-                type="button"
-                onClick={toggleLiteMode}
-                disabled={!webglSupported}
-                aria-pressed={liteMode}
-                className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded border border-white/[0.12] bg-[#0b0b0e]/85 px-2.5 py-1.5 font-mono text-[9.5px] tracking-[0.08em] uppercase text-[#d1c5b5] backdrop-blur-md transition-colors hover:border-[#c8a46b] hover:text-[#f4f2ed] disabled:cursor-default disabled:opacity-75 sm:text-[10px]"
-                title={t(
-                  "Toggle between Full 3D Cinema and lightweight playback",
-                  "Ganti antara 3D Bioskop Penuh dan Mode Ringan"
-                )}
-              >
-                <Sparkles size={11} aria-hidden="true" className="text-[#c8a46b]" />
-                <span>
-                  {!webglSupported
-                    ? t("Lite Mode (Auto)", "Mode Ringan (Otomatis)")
-                    : liteMode
-                    ? t("3D: Lite", "3D: Ringan")
-                    : t("3D Cinema: ON", "3D Bioskop: AKTIF")}
-                </span>
-              </button>
-
               <div
                 aria-live="polite"
                 className="inline-flex min-h-[34px] items-center gap-2 rounded border border-white/[0.1] bg-[#0b0b0e]/85 px-2.5 py-1.5 font-mono text-[9.5px] tracking-[0.08em] uppercase text-[#f4f2ed] backdrop-blur-md sm:px-3 sm:text-[10px]"
@@ -752,19 +678,6 @@ export function CinemaExperience() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={toggleLiteMode}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-white/[0.1] bg-[#141418] px-3 py-1.5 font-mono text-[10px] tracking-[0.1em] uppercase text-[#9a9892] transition-colors hover:border-[#c8a46b] hover:text-[#f4f2ed]"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#c8a46b]" />
-              <span>
-                {liteMode
-                  ? t("3D CINEMA: LITE MODE", "3D BIOSKOP: MODE RINGAN")
-                  : t("3D CINEMA: ON | LITE MODE", "3D BIOSKOP: AKTIF | RINGAN")}
-              </span>
-            </button>
-
             <Link
               href="/work"
               className="inline-flex items-center gap-1.5 rounded bg-[#c8a46b] px-3.5 py-1.5 font-mono text-[10.5px] font-semibold tracking-[0.08em] uppercase text-[#0b0b0e] transition-transform active:translate-y-[1px]"

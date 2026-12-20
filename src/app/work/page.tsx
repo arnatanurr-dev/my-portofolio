@@ -8,9 +8,9 @@ const SITE_URL =
   "https://arnata.web.id";
 
 export const metadata = {
-  title: "Arsip Karya Video AI & Motion Kode",
+  title: "Arsip Karya Video AI, Motion Kode & Aplikasi Web/Mobile",
   description:
-    "Lihat 19 karya video AI, iklan TVC, motion graphic berbasis kode, serial Lantai 7 & Pulau X, otomatisasi konten, dan foto studio AI Arnata.",
+    `Lihat ${PROJECTS.length} karya video AI, iklan TVC, motion graphic berbasis kode, serial Lantai 7 & Pulau X, otomatisasi konten, foto studio AI, serta demo aplikasi Web & Mobile (Next.js, React, Flutter) Arnata.`,
   alternates: {
     canonical: "/work",
   },
@@ -23,7 +23,7 @@ const workArchiveJsonLd = {
   url: `${SITE_URL}/work`,
   name: "Works Archive — Arnata Nur Rasyid",
   description:
-    "19 archived AI Video Generation, Code-Driven Video, AI Automation, and AI Commercial Photography productions by Arnata Nur Rasyid.",
+    `${PROJECTS.length} archived AI Video Generation, Code-Driven Video, AI Automation, AI Commercial Photography, and Web & Mobile App Demo productions by Arnata Nur Rasyid.`,
   dateModified: "2026-12-20",
   author: {
     "@type": "Person",

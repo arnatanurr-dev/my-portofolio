@@ -211,44 +211,103 @@ export function ProductionBreakdownModal({
                 </p>
               </div>
 
-              {/* Structured 2x2 Production Metadata Grid */}
-              <div className="grid grid-cols-1 border-y border-white/[0.08] sm:grid-cols-2">
-                <div className="border-b border-white/[0.08] py-4 sm:border-r sm:pr-5">
-                  <div className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#c8a46b]">
-                    {t("Tools & Pipeline", "Alat & Pipeline")}
+              {/* Structured Metadata Grid (Engineering Case Study vs Video Production) */}
+              {project.appCaseStudy ? (
+                <div className="space-y-5 border-y border-white/[0.08] py-5">
+                  <div>
+                    <div className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#c8a46b]">
+                      {t("Tech Stack", "Teknologi & Stack")}
+                    </div>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {project.appCaseStudy.techStack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded border border-white/[0.11] bg-[#0b0b0e] px-2.5 py-1 font-mono text-[10.5px] text-[#d1c5b5]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#f4f2ed]">
-                    {project.breakdown.toolsAndPipeline}
-                  </p>
-                </div>
 
-                <div className="border-b border-white/[0.08] py-4 sm:pl-5">
-                  <div className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#c8a46b]">
-                    {t("Consistency Approach", "Pendekatan Konsistensi")}
+                  <div>
+                    <div className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#c8a46b]">
+                      {t("Core Modules & Features", "Modul & Fitur Utama")}
+                    </div>
+                    <ul className="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2">
+                      {project.appCaseStudy.coreModules.map((mod) => (
+                        <li
+                          key={mod.en}
+                          className="flex items-start gap-2 text-[13px] leading-snug text-[#f4f2ed]"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#c8a46b]"
+                          />
+                          <span>{mod[locale]}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#f4f2ed]">
-                    {project.breakdown.consistencyApproach[locale]}
-                  </p>
-                </div>
 
-                <div className="border-b border-white/[0.08] py-4 sm:border-r sm:border-b-0 sm:pr-5">
-                  <div className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#c8a46b]">
-                    {t("Visual QA", "Audit Visual QA")}
+                  <div className="grid grid-cols-1 border-t border-white/[0.08] pt-4 sm:grid-cols-2">
+                    <div className="border-b border-white/[0.08] pb-4 sm:border-r sm:border-b-0 sm:pr-5 sm:pb-0">
+                      <div className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#c8a46b]">
+                        {t("Architecture", "Arsitektur")}
+                      </div>
+                      <p className="mt-1.5 text-[13px] leading-relaxed text-[#f4f2ed]">
+                        {project.appCaseStudy.architecture[locale]}
+                      </p>
+                    </div>
+                    <div className="pt-4 sm:pt-0 sm:pl-5">
+                      <div className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#c8a46b]">
+                        {t("Platform & Scope", "Platform & Cakupan")}
+                      </div>
+                      <p className="mt-1.5 text-[13px] leading-relaxed text-[#f4f2ed]">
+                        {project.appCaseStudy.platformScope[locale]}
+                      </p>
+                    </div>
                   </div>
-                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#f4f2ed]">
-                    {project.breakdown.visualQA[locale]}
-                  </p>
                 </div>
+              ) : (
+                <div className="grid grid-cols-1 border-y border-white/[0.08] sm:grid-cols-2">
+                  <div className="border-b border-white/[0.08] py-4 sm:border-r sm:pr-5">
+                    <div className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#c8a46b]">
+                      {t("Tools & Pipeline", "Alat & Pipeline")}
+                    </div>
+                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#f4f2ed]">
+                      {project.breakdown.toolsAndPipeline}
+                    </p>
+                  </div>
 
-                <div className="py-4 sm:pl-5">
-                  <div className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#c8a46b]">
-                    {t("Deliverable", "Output Master")}
+                  <div className="border-b border-white/[0.08] py-4 sm:pl-5">
+                    <div className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#c8a46b]">
+                      {t("Consistency Approach", "Pendekatan Konsistensi")}
+                    </div>
+                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#f4f2ed]">
+                      {project.breakdown.consistencyApproach[locale]}
+                    </p>
                   </div>
-                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#f4f2ed]">
-                    {project.breakdown.deliverable}
-                  </p>
+
+                  <div className="border-b border-white/[0.08] py-4 sm:border-r sm:border-b-0 sm:pr-5">
+                    <div className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#c8a46b]">
+                      {t("Visual QA", "Audit Visual QA")}
+                    </div>
+                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#f4f2ed]">
+                      {project.breakdown.visualQA[locale]}
+                    </p>
+                  </div>
+
+                  <div className="py-4 sm:pl-5">
+                    <div className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#c8a46b]">
+                      {t("Deliverable", "Output Master")}
+                    </div>
+                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#f4f2ed]">
+                      {project.breakdown.deliverable}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </motion.aside>
         </div>
