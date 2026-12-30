@@ -112,7 +112,7 @@ const structuredDataGraph = {
       description:
         "Portfolio and service directory for AI Video Generation, Code-Driven Video, AI Automation Systems, and AI Commercial Photography by Arnata Nur Rasyid in Jakarta, Indonesia.",
       inLanguage: ["id-ID", "en-US"],
-      dateModified: "2026-12-20",
+      dateModified: "2026-12-30",
       publisher: { "@id": `${SITE_URL}/#person` },
     },
     {

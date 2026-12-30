@@ -1029,8 +1029,83 @@ export const PROJECTS: PortfolioProject[] = [
   // WEB & MOBILE APP DEMOS (FULL-STACK & FLUTTER PORTFOLIO)
   // ========================
   {
-    id: "vuelens-admin-panel",
+    id: "studio-os-internal-crm",
     discNumber: "DISC 20",
+    slug: "studio-os-internal-crm",
+    title: "Studio OS — Internal Ops & CRM",
+    subtitle: {
+      en: "Artist Management, Kanban & Anti-Duplicate CRM PWA · 16:9",
+      id: "OS Internal Manajemen Artis, Kanban & CRM Anti-Duplikat · 16:9",
+    },
+    category: "web-app",
+    categoryLabel: { en: "Web Application · PWA", id: "Aplikasi Web · PWA" },
+    videoTrack: "webapp",
+    trackLabel: { en: "Web & Mobile Apps", id: "Aplikasi Web & Mobile" },
+    year: "2026",
+    duration: "00:59",
+    aspectRatio: "16:9",
+    orientation: "16:9",
+    productionMethod: { en: "Next.js 15 + Supabase", id: "Next.js 15 + Supabase" },
+    featuredInCinema: false,
+    accentHex: "#e06b46",
+    localVideo: "/videos/demos/00-studio-os.mp4",
+    thumbnail: "/videos/demos/00-studio-os.jpg",
+    synopsis: {
+      en: "Mobile-first internal operating system & PWA engineered for an artist management, music, and visual production studio. Built with Next.js 15 App Router, React 19, TypeScript strict, and Supabase (23-table PostgreSQL RLS, Realtime, pg_cron, pg_trgm). Features a Daily Call Sheet dashboard, 4-column drag-and-drop Kanban, Anti-Duplicate CRM with trigram conflict banners & WhatsApp logging, shared FullCalendar (WIB), dynamic RBAC permission matrix, persistent active reminders, CSV/XLSX import-export, and Light/Dark Atelier Liner themes.",
+      id: "Sistem kerja internal & PWA mobile-first untuk perusahaan manajemen artis serta produksi musik dan visual. Dibangun dengan Next.js 15 App Router, React 19, TypeScript strict, dan Supabase (PostgreSQL RLS 23 tabel, Realtime, pg_cron, pg_trgm). Dilengkapi dashboard Studio Daily Call Sheet, Kanban 4 kolom seret-lepas, CRM anti-kontak-ganda dengan peringatan konflik trigram & log WhatsApp, FullCalendar bersama (WIB), matriks hak akses RBAC dinamis, pengingat aktif permanen, impor/ekspor CSV/XLSX, serta tema Terang/Gelap Atelier Liner.",
+    },
+    breakdown: {
+      toolsAndPipeline:
+        "Next.js 15 App Router · React 19 · TypeScript · Tailwind v4 · shadcn/ui · Supabase (RLS, Realtime, pg_cron, pg_trgm) · dnd-kit · FullCalendar · PWA",
+      consistencyApproach: {
+        en: "Bespoke Atelier Liner editorial design system (Warm Linen Light & Obsidian Dark) with unified Top Command Rail, 3-Zone Client Dossier, and PostgreSQL RLS enforcing RBAC at the database layer.",
+        id: "Sistem desain editorial Atelier Liner (Warm Linen Terang & Obsidian Gelap) dengan Top Command Rail terpadu, Client Dossier 3-Zona, serta RLS PostgreSQL yang menegakkan hak akses langsung di tingkat database.",
+      },
+      visualQA: {
+        en: "Verified with 25 Vitest unit tests, 62 pgTAP RLS assertions, Playwright E2E flows, and a recorded end-to-end walkthrough across Login, Beranda, Team View, 4-Column Kanban, Anti-Duplicate CRM Dossier, FullCalendar, RBAC Matrix, and Dark Mode.",
+        id: "Teruji dengan 25 unit test Vitest, 62 asersi RLS pgTAP, E2E Playwright, serta rekaman walkthrough penuh dari Login, Beranda, Tab Tim, Kanban 4 Kolom, Dossier CRM Anti-Duplikat, FullCalendar, Matriks Hak Akses, hingga Mode Gelap.",
+      },
+      deliverable:
+        "Production Next.js 15 Web App & Installable PWA + 23-Table Supabase Migrations + Encrypted Backup Workflow + Full Walkthrough Demo (1280×720)",
+    },
+    appCaseStudy: {
+      buildCode: "BUILD 01",
+      role: { en: "Full-Stack Developer", id: "Full-Stack Developer" },
+      domain: { en: "Internal Ops & CRM", id: "OS Internal & CRM" },
+      chromeLabel: "studio-os · atelier-liner",
+      stackTag: "Next.js 15 · Supabase",
+      techStack: [
+        "Next.js 15",
+        "React 19",
+        "TypeScript",
+        "Tailwind v4",
+        "Supabase RLS",
+        "dnd-kit",
+        "FullCalendar",
+        "PWA",
+      ],
+      coreModules: [
+        { en: "Dynamic RBAC & 23-Table Postgres RLS", id: "RBAC Dinamis & RLS Postgres 23 Tabel" },
+        { en: "Personal & Team Daily Call Sheet", id: "Beranda Daily Call Sheet Pribadi & Tim" },
+        { en: "4-Column Kanban, Checklists & @Mentions", id: "Kanban 4 Kolom, Checklist & @Mention" },
+        { en: "Anti-Duplicate CRM, Trigram & WhatsApp", id: "CRM Anti-Duplikat, Trigram & WhatsApp" },
+        { en: "Shared FullCalendar & Realtime Alerts", id: "FullCalendar Bersama & Notifikasi Real-time" },
+        { en: "CSV/XLSX Wizard, pg_cron & Offline PWA", id: "Impor/Ekspor XLSX, pg_cron & PWA Offline" },
+      ],
+      architecture: {
+        en: "Next.js 15 Server Components + Zod-validated Server Actions over 23 RLS-protected Supabase PostgreSQL tables, Realtime notification channels, pg_cron WIB reminders, and dynamic FullCalendar/ExcelJS loading.",
+        id: "Next.js 15 Server Components + Server Actions tervalidasi Zod di atas 23 tabel PostgreSQL Supabase ber-RLS, kanal Realtime notifikasi, pengingat WIB via pg_cron, serta pemuatan dinamis FullCalendar & ExcelJS.",
+      },
+      platformScope: {
+        en: "Production Web App & Installable PWA (Desktop + Mobile) · Vitest, pgTAP & Playwright E2E",
+        id: "Aplikasi Web Produksi & PWA Siap Pasang (Desktop + HP) · Teruji Vitest, pgTAP & Playwright E2E",
+      },
+      footerBadge: { en: "PRODUCTION WEB APP · PWA", id: "APLIKASI WEB · PWA" },
+    },
+  },
+  {
+    id: "vuelens-admin-panel",
+    discNumber: "DISC 21",
     slug: "vuelens-admin-panel",
     title: "VueLens — E-Commerce Admin Panel",
     subtitle: {
@@ -1070,7 +1145,7 @@ export const PROJECTS: PortfolioProject[] = [
         "Next.js Web Admin Panel + Supabase Schema + Full Walkthrough Demo (1280×720)",
     },
     appCaseStudy: {
-      buildCode: "BUILD 01",
+      buildCode: "BUILD 02",
       role: { en: "Full-Stack Developer", id: "Full-Stack Developer" },
       domain: { en: "Optical E-Commerce", id: "E-Commerce Optik" },
       chromeLabel: "vuelens-admin · dashboard",
@@ -1104,7 +1179,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: "vuelens-mobile-app",
-    discNumber: "DISC 21",
+    discNumber: "DISC 22",
     slug: "vuelens-mobile-app",
     title: "VueLens — Optical Mobile App",
     subtitle: {
@@ -1145,7 +1220,7 @@ export const PROJECTS: PortfolioProject[] = [
         "Android APK Build + Flutter Source Code + Device Walkthrough Video (9:16)",
     },
     appCaseStudy: {
-      buildCode: "BUILD 02",
+      buildCode: "BUILD 03",
       role: { en: "Mobile App Developer", id: "Mobile App Developer" },
       domain: { en: "E-Commerce", id: "E-Commerce" },
       stackTag: "Flutter · Supabase",
@@ -1178,7 +1253,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: "sistem-penggajian-3portal",
-    discNumber: "DISC 22",
+    discNumber: "DISC 23",
     slug: "sistem-penggajian-3portal",
     title: "Sistem Penggajian (3-Portal HRIS)",
     subtitle: {
@@ -1217,7 +1292,7 @@ export const PROJECTS: PortfolioProject[] = [
         "React + TypeScript Web App (3 Role Portals) + Full HD Demo Recording (1280×720)",
     },
     appCaseStudy: {
-      buildCode: "BUILD 03",
+      buildCode: "BUILD 04",
       role: { en: "Full-Stack Developer", id: "Full-Stack Developer" },
       domain: { en: "Enterprise HRIS", id: "HRIS & Payroll" },
       chromeLabel: "sistem-penggajian · 3-portal",
@@ -1252,7 +1327,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: "kampushub-social-app",
-    discNumber: "DISC 23",
+    discNumber: "DISC 24",
     slug: "kampushub-social-app",
     title: "KampusHUB — Campus Social App",
     subtitle: {
@@ -1291,7 +1366,7 @@ export const PROJECTS: PortfolioProject[] = [
         "Flutter Cross-Platform App (Android / Web) + Portrait Walkthrough Video (9:16)",
     },
     appCaseStudy: {
-      buildCode: "BUILD 04",
+      buildCode: "BUILD 05",
       role: { en: "Mobile App Developer", id: "Mobile App Developer" },
       domain: { en: "Campus Social", id: "Sosial Kampus" },
       stackTag: "Flutter · GetX",
@@ -1324,7 +1399,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: "sinterkas-pos-inventory",
-    discNumber: "DISC 24",
+    discNumber: "DISC 25",
     slug: "sinterkas-pos-inventory",
     title: "SinterKAS — Retail POS & Inventory",
     subtitle: {
@@ -1363,7 +1438,7 @@ export const PROJECTS: PortfolioProject[] = [
         "Flutter POS & Inventory App + Portrait Walkthrough Demo (9:16)",
     },
     appCaseStudy: {
-      buildCode: "BUILD 05",
+      buildCode: "BUILD 06",
       role: { en: "Mobile App Developer", id: "Mobile App Developer" },
       domain: { en: "Retail POS", id: "POS & Gudang" },
       stackTag: "Flutter · Supabase",
@@ -1396,7 +1471,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: "laundryapp-outlet-pos",
-    discNumber: "DISC 25",
+    discNumber: "DISC 26",
     slug: "laundryapp-outlet-pos",
     title: "LaundryAPP — Outlet POS & Operations",
     subtitle: {
@@ -1435,7 +1510,7 @@ export const PROJECTS: PortfolioProject[] = [
         "Flutter Laundry POS & Operations App + Portrait Demo Video (9:16)",
     },
     appCaseStudy: {
-      buildCode: "BUILD 06",
+      buildCode: "BUILD 07",
       role: { en: "Mobile App Developer", id: "Mobile App Developer" },
       domain: { en: "Laundry Ops", id: "Operasional Laundry" },
       stackTag: "Flutter · Supabase",
@@ -1468,7 +1543,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: "resepkuh-recipe-planner",
-    discNumber: "DISC 26",
+    discNumber: "DISC 27",
     slug: "resepkuh-recipe-planner",
     title: "RESEPKUH — Recipe & Meal Planner",
     subtitle: {
@@ -1507,7 +1582,7 @@ export const PROJECTS: PortfolioProject[] = [
         "Flutter Mobile & Web App + SQL Schema & Seeds + Portrait Demo Video (9:16)",
     },
     appCaseStudy: {
-      buildCode: "BUILD 07",
+      buildCode: "BUILD 08",
       role: { en: "Mobile App Developer", id: "Mobile App Developer" },
       domain: { en: "Culinary", id: "Kuliner" },
       stackTag: "Flutter · GoRouter",

@@ -24,7 +24,7 @@ const workArchiveJsonLd = {
   name: "Works Archive — Arnata Nur Rasyid",
   description:
     `${PROJECTS.length} archived AI Video Generation, Code-Driven Video, AI Automation, AI Commercial Photography, and Web & Mobile App Demo productions by Arnata Nur Rasyid.`,
-  dateModified: "2026-12-20",
+  dateModified: "2026-12-30",
   author: {
     "@type": "Person",
     "@id": `${SITE_URL}/#person`,

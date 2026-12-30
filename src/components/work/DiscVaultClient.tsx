@@ -773,7 +773,7 @@ export function DiscVaultClient() {
 
           <div
             className={`mt-8 grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-8 ${
-              isWebAppTrack ? "lg:grid-cols-2" : "pr-3 sm:pr-5 lg:grid-cols-3"
+              isWebAppTrack ? "lg:grid-cols-3" : "pr-3 sm:pr-5 lg:grid-cols-3"
             }`}
           >
             {horizontalProjects.map((project) => {

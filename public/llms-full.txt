@@ -1,6 +1,6 @@
 # Arnata Nur Rasyid — Full Portfolio & Service Catalog (llms-full.txt)
 
-> Last updated: 2026-12-20 | Canonical domain: https://arnata.web.id | Location: Jakarta, Indonesia | Languages: Indonesian (ID), English (EN)
+> Last updated: 2026-12-30 | Canonical domain: https://arnata.web.id | Location: Jakarta, Indonesia | Languages: Indonesian (ID), English (EN)
 
 ## Who is Arnata Nur Rasyid?
 Arnata Nur Rasyid is an AI Video Producer and Creative Technologist based in Jakarta, Indonesia, pursuing a Bachelor of Computer Science (S.Kom) in Informatics at Universitas Bina Sarana Informatika (2023-present). He previously worked in AI Prompting at PT. Megan Intelegensi Teknologi (Sep-Oct 2026) and completed an IT Support & Network Specialist internship at PT. Mega Artha Caraka (Feb-May 2022) maintaining server and network infrastructure at the Ministry of Defense (Pondok Labu).
@@ -12,6 +12,7 @@ Arnata Nur Rasyid is an AI Video Producer and Creative Technologist based in Jak
 | Code-Driven Video | Brand motion graphics, UI animations, explainers, serialized vertical series | 1-7 Days | Rp 100.000 | Final Video + Source Code Structure, Scene Breakdown, Storyboard, Audio VO/SFX |
 | AI Automation | Automated daily multi-brand rendering and scheduled multi-platform posting (up to 9 videos/day) | Custom Milestone | Custom Quote | Daily Rendered Videos sorted by Brand & Date + Code Templates, Scripts, Storyboards, VO/SFX |
 | AI Commercial Photo | Prewedding & studio portraits with natural face consistency | 1-3 Days | On Request | Curated Final Studio Outputs + Organized Client Folder |
+| Web & Mobile Apps | Internal Ops & CRM (Studio OS), Next.js/React admin dashboards, 3-portal HRIS, and Flutter + Supabase mobile apps | Custom Milestone | Custom Quote | Next.js / React Web App or Flutter APK + Supabase/PostgreSQL Schema + Source Code & Docs |
 
 ## Production Packages (IDR)
 1. **Starter (Rp 100.000 | 1-2 Days | 1x Revision)**: 1 vertical video (TikTok/Reels, 15-30s) via AI Video Generation or Code-Driven Motion, standard voiceover, dynamic subtitles, royalty-free BGM, and production handoff folder.
@@ -19,7 +20,7 @@ Arnata Nur Rasyid is an AI Video Producer and Creative Technologist based in Jak
 3. **Business (Rp 850.000 | 5-7 Days | 3x Revisions)**: 5 vertical videos (15-30s) OR 2 horizontal videos (up to 2 minutes), AI avatar presenter support, commercial ad copywriting, full editing, Visual QA, and complete production folder.
 4. **Custom Commercial TVC & Automation Systems (from Rp 1.500.000+ / Custom Quote)**: Brand TVCs, episodic series, code-driven motion suites, or automated multi-brand daily production systems under NDA.
 
-## Complete Works Archive (19 Collections on https://arnata.web.id/work)
+## Complete Works Archive (27 Collections on https://arnata.web.id/work)
 
 ### Track A: AI Video Generation (10 Works)
 1. **The Last Archivist** (16:9, 00:54) — AI Short Film set in an atmospheric archive room with locked character references and slow Image-to-Video camera moves.
@@ -47,6 +48,16 @@ Arnata Nur Rasyid is an AI Video Producer and Creative Technologist based in Jak
 
 ### Track D: AI Commercial Photography (1 Collection + Before/After)
 19. **AI Commercial Photography (9 Clients)** (16:9 / 3:4, 00:56 Documentary Slideshow, 27 Finished Photos) — Prewedding and studio editorial portraits preserving each client's real facial identity and natural skin texture.
+
+### Track E: Web & Mobile Apps (8 Builds)
+20. **Studio OS — Internal Ops & CRM** (16:9, 00:59 Walkthrough Demo, Next.js 15 + React 19 + Supabase RLS + PWA) — Mobile-first internal operating system & PWA for artist management and music/visual production featuring a Studio Daily Call Sheet dashboard, 4-column drag-and-drop Kanban, Anti-Duplicate CRM with trigram conflict banners & WhatsApp logging, shared FullCalendar (WIB), dynamic RBAC permission matrix enforced by 23-table PostgreSQL RLS, persistent reminders (`pg_cron`), CSV/XLSX import-export, and Light/Dark Atelier Liner themes.
+21. **VueLens — E-Commerce Admin Panel** (16:9, 01:04, Next.js + Supabase) — Optical retail backoffice with revenue charts, product catalog CRUD, order fulfillment, vouchers, store locator, and live support chat.
+22. **VueLens — Optical Mobile App** (9:16, 01:14, Flutter + Supabase) — Dark-themed Flutter eyewear storefront with frame onboarding, Virtual Try-On camera upload, multi-courier checkout, and order tracking.
+23. **Sistem Penggajian (3-Portal HRIS)** (16:9, 00:57, React + TypeScript + Supabase) — Role-based payroll suite with Admin HR, Finance Auditor (PPh 21 & audit trail), and Employee ESS portals.
+24. **KampusHUB — Campus Social App** (9:16, 00:49, Flutter + GetX + Supabase) — Neo-Brutalist university social network with timeline feeds, threaded replies, trending hashtags, and direct messaging.
+25. **SinterKAS — Retail POS & Inventory** (9:16, 00:42, Flutter + Supabase) — Barcode POS, 6-digit PIN security, warehouse low-stock alerts, expense tracking, and Profit & Loss reporting.
+26. **LaundryAPP — Outlet POS & Operations** (9:16, 00:37, Flutter + Supabase) — Laundry cashier, order queue stages (Cuci, Setrika, Siap Ambil), and daily outlet finance reporting.
+27. **RESEPKUH — Recipe & Meal Planner** (9:16, 01:02, Flutter + GoRouter + Supabase) — Indonesian recipe discovery masonry feed, nutrition & portion scaler, fridge ingredient search, aisle-grouped shopping list, badges, and meal planner.
 
 ## Frequently Asked Questions
 - **What is the difference between AI Video Generation and Code-Driven Video?** AI Video Generation works best for realistic people, commercial TVCs, product macro shots, and live-action style short films. Code-Driven Video works best for brand motion graphics, UI animations, explainers, serialized vertical series, and daily auto-rendered pipelines. Both include final videos plus organized production folders.

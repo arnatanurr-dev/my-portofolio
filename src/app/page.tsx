@@ -281,8 +281,8 @@ export default function HomePage() {
                 </th>
                 <td className="px-5 py-3.5 text-[#9a9892]">
                   {t(
-                    "Full-stack Next.js/React admin dashboards, 3-portal HRIS, and Flutter + Supabase mobile apps (6 projects)",
-                    "Dashboard admin Next.js/React, HRIS 3 portal, dan aplikasi mobile Flutter + Supabase (6 proyek)"
+                    "Internal Ops & CRM (Studio OS), Next.js/React admin dashboards, 3-portal HRIS, and Flutter + Supabase mobile apps (7 projects · 8 builds)",
+                    "OS Internal & CRM (Studio OS), dashboard admin Next.js/React, HRIS 3 portal, dan aplikasi mobile Flutter + Supabase (7 proyek · 8 aplikasi)"
                   )}
                 </td>
                 <td className="px-5 py-3.5 font-mono text-[11.5px]">
