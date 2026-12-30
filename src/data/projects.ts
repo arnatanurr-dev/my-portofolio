@@ -59,6 +59,11 @@ export interface PortfolioProject {
     role: BilingualText;
     domain: BilingualText;
     chromeLabel?: string;
+    liveUrl?: string;
+    demoCredentials?: {
+      accounts: { role: BilingualText; email: string }[];
+      password: string;
+    };
     stackTag: string;
     techStack: string[];
     coreModules: BilingualText[];
@@ -1072,7 +1077,18 @@ export const PROJECTS: PortfolioProject[] = [
       buildCode: "BUILD 01",
       role: { en: "Full-Stack Developer", id: "Full-Stack Developer" },
       domain: { en: "Internal Ops & CRM", id: "OS Internal & CRM" },
-      chromeLabel: "studio-os · atelier-liner",
+      chromeLabel: "studio-os-beta-three.vercel.app",
+      liveUrl: "https://studio-os-beta-three.vercel.app/masuk",
+      demoCredentials: {
+        accounts: [
+          { role: { en: "Owner", id: "Owner" }, email: "owner@contoh.test" },
+          { role: { en: "Admin", id: "Admin" }, email: "admin@contoh.test" },
+          { role: { en: "Head", id: "Kepala Divisi" }, email: "dimas@contoh.test" },
+          { role: { en: "Staff", id: "Staff" }, email: "rina@contoh.test" },
+          { role: { en: "Talent", id: "Talent" }, email: "raka.talent@contoh.test" },
+        ],
+        password: "StudioDemo123!",
+      },
       stackTag: "Next.js 15 · Supabase",
       techStack: [
         "Next.js 15",

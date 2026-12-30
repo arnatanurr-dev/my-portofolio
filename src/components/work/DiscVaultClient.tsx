@@ -5,11 +5,15 @@ import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
+  Check,
   ChevronLeft,
   ChevronRight,
+  Copy,
   Disc3,
   Film,
+  Globe,
   HardDrive,
+  KeyRound,
   Maximize2,
   Pause,
   Play,
@@ -68,8 +72,17 @@ export function DiscVaultClient() {
   const [sourceMode, setSourceMode] = useState<"local" | "drive">("local");
   const [isLoadingDisc, setIsLoadingDisc] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [copiedValue, setCopiedValue] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
+
+  const handleCopyText = (text: string) => {
+    navigator.clipboard?.writeText(text).catch(() => {});
+    setCopiedValue(text);
+    window.setTimeout(() => {
+      setCopiedValue((prev) => (prev === text ? null : prev));
+    }, 1800);
+  };
 
   const handleUrlSync = useCallback(
     (track: VideoTrack | null, cat: ProjectCategory | null) => {
@@ -536,19 +549,34 @@ export function DiscVaultClient() {
               )}
             </div>
 
-            {(activeProject.driveFileId || activeProject.driveFolderId) && (
-              <a
-                href={getDriveOpenUrl(activeProject)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded border border-[#c8a46b]/45 px-3 py-1.5 font-mono text-[11px] tracking-[0.06em] uppercase text-[#c8a46b] transition-colors hover:bg-[#c8a46b] hover:text-[#0b0b0e]"
-              >
-                <span>
-                  {t("Watch Full HD on Google Drive", "Tonton Master HD di Drive")}
-                </span>
-                <ArrowUpRight size={13} />
-              </a>
-            )}
+            <div className="flex flex-wrap items-center gap-2">
+              {activeAppStudy?.liveUrl && (
+                <a
+                  href={activeAppStudy.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded bg-[#c8a46b] px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.06em] uppercase text-[#0b0b0e] transition-opacity hover:opacity-90"
+                >
+                  <Globe size={13} />
+                  <span>{t("Open Live Web App", "Buka Aplikasi Live")}</span>
+                  <ArrowUpRight size={13} />
+                </a>
+              )}
+
+              {(activeProject.driveFileId || activeProject.driveFolderId) && (
+                <a
+                  href={getDriveOpenUrl(activeProject)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded border border-[#c8a46b]/45 px-3 py-1.5 font-mono text-[11px] tracking-[0.06em] uppercase text-[#c8a46b] transition-colors hover:bg-[#c8a46b] hover:text-[#0b0b0e]"
+                >
+                  <span>
+                    {t("Watch Full HD on Google Drive", "Tonton Master HD di Drive")}
+                  </span>
+                  <ArrowUpRight size={13} />
+                </a>
+              )}
+            </div>
           </div>
         </div>
 
@@ -635,6 +663,95 @@ export function DiscVaultClient() {
                     </span>
                   </div>
                 </div>
+
+                {/* Live Public Demo & Ready-to-Use Production Credentials */}
+                {(activeAppStudy.liveUrl || activeAppStudy.demoCredentials) && (
+                  <div className="mt-5 rounded border border-[#c8a46b]/35 bg-[#0b0b0e] p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] uppercase text-[#c8a46b]">
+                        <KeyRound size={12} />
+                        <span>
+                          {t(
+                            "LIVE PRODUCTION DEMO & CREDENTIALS",
+                            "AKSES DEMO LIVE PRODUCTION"
+                          )}
+                        </span>
+                      </div>
+                      {activeAppStudy.liveUrl && (
+                        <a
+                          href={activeAppStudy.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-mono text-[10.5px] text-[#c8a46b] underline-offset-4 hover:underline"
+                        >
+                          <span>{t("Open App", "Buka Web")}</span>
+                          <ArrowUpRight size={12} />
+                        </a>
+                      )}
+                    </div>
+
+                    {activeAppStudy.demoCredentials && (
+                      <div className="mt-3 space-y-2.5">
+                        <div>
+                          <div className="font-mono text-[9.5px] tracking-[0.08em] uppercase text-[#9a9892]">
+                            {t(
+                              "Demo Accounts (click to copy email)",
+                              "Akun Demo Siap Pakai (klik untuk salin email)"
+                            )}
+                          </div>
+                          <div className="mt-1.5 flex flex-wrap gap-1.5">
+                            {activeAppStudy.demoCredentials.accounts.map((acc) => {
+                              const isCopied = copiedValue === acc.email;
+                              return (
+                                <button
+                                  key={acc.email}
+                                  type="button"
+                                  onClick={() => handleCopyText(acc.email)}
+                                  title={t("Copy email", "Salin email")}
+                                  className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-white/[0.11] bg-[#141418] px-2 py-1 font-mono text-[10px] text-[#f4f2ed] transition-colors hover:border-[#c8a46b] hover:text-[#c8a46b]"
+                                >
+                                  <span className="text-[#c8a46b]">
+                                    {acc.role[locale]}:
+                                  </span>
+                                  <span>{acc.email}</span>
+                                  {isCopied ? (
+                                    <Check size={11} className="text-[#22c55e]" />
+                                  ) : (
+                                    <Copy size={10} className="text-[#9a9892]" />
+                                  )}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-2.5">
+                          <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-[#9a9892]">
+                            {t("Password (all accounts)", "Kata Sandi (semua akun)")}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleCopyText(
+                                activeAppStudy.demoCredentials!.password
+                              )
+                            }
+                            title={t("Copy password", "Salin kata sandi")}
+                            className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#c8a46b]/45 bg-[#141418] px-2.5 py-1 font-mono text-[11px] font-medium text-[#f4f2ed] transition-colors hover:border-[#c8a46b] hover:text-[#c8a46b]"
+                          >
+                            <span>{activeAppStudy.demoCredentials.password}</span>
+                            {copiedValue ===
+                            activeAppStudy.demoCredentials.password ? (
+                              <Check size={12} className="text-[#22c55e]" />
+                            ) : (
+                              <Copy size={11} className="text-[#c8a46b]" />
+                            )}
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
 
               <div className="mt-5 flex items-center justify-between font-mono text-[10px] tracking-[0.1em] uppercase text-[#9a9892]">

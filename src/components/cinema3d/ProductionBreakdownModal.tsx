@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Film, HardDrive, X } from "lucide-react";
+import { ArrowUpRight, Film, Globe, HardDrive, X } from "lucide-react";
 import {
   PortfolioProject,
   getDriveEmbedUrl,
@@ -161,17 +161,34 @@ export function ProductionBreakdownModal({
                     )}
                   </div>
 
-                  <a
-                    href={getDriveOpenUrl(project)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-[11px] tracking-[0.06em] text-[#c8a46b] transition-opacity hover:opacity-80"
-                  >
-                    <span>
-                      {t("Watch Full Master on Google Drive", "Buka Master Asli di Google Drive")}
-                    </span>
-                    <ArrowUpRight size={13} />
-                  </a>
+                  <div className="flex flex-wrap items-center gap-3">
+                    {project.appCaseStudy?.liveUrl && (
+                      <a
+                        href={project.appCaseStudy.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded bg-[#c8a46b] px-2.5 py-1 font-mono text-[11px] font-medium tracking-[0.06em] uppercase text-[#0b0b0e] transition-opacity hover:opacity-90"
+                      >
+                        <Globe size={12} />
+                        <span>{t("Open Live Web App", "Buka Aplikasi Live")}</span>
+                        <ArrowUpRight size={12} />
+                      </a>
+                    )}
+
+                    {(project.driveFileId || project.driveFolderId) && (
+                      <a
+                        href={getDriveOpenUrl(project)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-mono text-[11px] tracking-[0.06em] text-[#c8a46b] transition-opacity hover:opacity-80"
+                      >
+                        <span>
+                          {t("Watch Full Master on Google Drive", "Buka Master Asli di Google Drive")}
+                        </span>
+                        <ArrowUpRight size={13} />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -268,6 +285,31 @@ export function ProductionBreakdownModal({
                       </p>
                     </div>
                   </div>
+
+                  {project.appCaseStudy.demoCredentials && (
+                    <div className="rounded border border-[#c8a46b]/35 bg-[#0b0b0e] p-3.5">
+                      <div className="font-mono text-[10px] tracking-[0.12em] uppercase text-[#c8a46b]">
+                        {t("Live Demo Credentials", "Kredensial Demo Live")}
+                      </div>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {project.appCaseStudy.demoCredentials.accounts.map((acc) => (
+                          <span
+                            key={acc.email}
+                            className="rounded border border-white/[0.11] bg-[#141418] px-2 py-0.5 font-mono text-[10px] text-[#f4f2ed]"
+                          >
+                            <span className="text-[#c8a46b]">{acc.role[locale]}:</span>{" "}
+                            {acc.email}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="mt-2 font-mono text-[11px] text-[#d1c5b5]">
+                        {t("Password:", "Kata sandi:")}{" "}
+                        <span className="text-[#f4f2ed]">
+                          {project.appCaseStudy.demoCredentials.password}
+                        </span>
+                      </div>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="grid grid-cols-1 border-y border-white/[0.08] sm:grid-cols-2">
